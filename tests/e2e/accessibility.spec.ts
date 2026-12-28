@@ -1,0 +1,17 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+
+test("the app shell renders", async ({ page }) => {
+  const response = await page.goto("/");
+
+  expect(response?.ok()).toBe(true);
+  await expect(page).toHaveTitle("Baizron Technology");
+  await expect(page.locator("main")).toBeAttached();
+  await expect(page.locator("main")).toHaveAttribute("id", "main-content");
+
+  const accessibilityScan = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+    .analyze();
+
+  expect(accessibilityScan.violations).toEqual([]);
+});
