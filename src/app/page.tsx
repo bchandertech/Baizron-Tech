@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { HomePage } from "@/components/sections/homepage";
 import { defaultSocialImage } from "@/config/social-metadata";
 
+export const dynamic = "force-static";
+
 export const metadata: Metadata = {
   title: "AI Engineering & Automation | Baizron Technology",
   description:

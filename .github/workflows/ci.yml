@@ -68,6 +68,16 @@ jobs:
           DEPLOY_ENV: preview
         run: npm run build
 
+      - name: Validate static preview export
+        if: github.event_name != 'push' || github.ref != 'refs/heads/main'
+        env:
+          DEPLOY_ENV: preview
+        run: npm run static:build
+
+      - name: Validate static Worker bundle
+        if: github.event_name != 'push' || github.ref != 'refs/heads/main'
+        run: npm run static:worker:check
+
       - name: Validate production build
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         env:
@@ -81,6 +91,19 @@ jobs:
           UPSTASH_REDIS_REST_TOKEN: ${{ secrets.UPSTASH_REDIS_REST_TOKEN }}
           ENQUIRY_RATE_LIMIT_SECRET: ${{ secrets.ENQUIRY_RATE_LIMIT_SECRET }}
         run: npm run build:production
+
+      - name: Validate production static export
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          DEPLOY_ENV: production
+          NEXT_PUBLIC_BUSINESS_EMAIL: ${{ vars.NEXT_PUBLIC_BUSINESS_EMAIL }}
+          NEXT_PUBLIC_BUSINESS_EMAIL_VERIFIED: ${{ vars.NEXT_PUBLIC_BUSINESS_EMAIL_VERIFIED }}
+          NEXT_PUBLIC_WHATSAPP_VERIFIED: ${{ vars.NEXT_PUBLIC_WHATSAPP_VERIFIED }}
+        run: npm run static:build:production
+
+      - name: Validate production static Worker bundle
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: npm run static:worker:check
 
       - name: Install Playwright Chromium
         run: npm run test:e2e:install

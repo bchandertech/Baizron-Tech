@@ -4,6 +4,8 @@ import { isIndexableDeployment } from "@/config/site";
 
 const isProductionDeployment = isIndexableDeployment();
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   if (!isProductionDeployment) {
     return [];

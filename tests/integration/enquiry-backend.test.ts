@@ -23,6 +23,12 @@ jest.mock("../../src/server/cloudflare-context", () => ({
 let enquiryServer: typeof import("@/server/enquiries");
 let enquirySiteConfig: typeof import("@/config/site").siteConfig;
 let mockedCloudflareContext: jest.MockedFunction<CloudflareContextGetter>;
+function processEnquiry(request: Request, enquiry: EnquirySubmission) {
+  return enquiryServer.processEnquiry(request, enquiry, {
+    bindings: process.env,
+    clientIp: request.headers.get("cf-connecting-ip") ?? undefined,
+  });
+}
 const variableNames = [
   "NODE_ENV",
   "DEPLOY_ENV",
@@ -273,18 +279,13 @@ describe("enquiry payload validation", () => {
 describe("processEnquiry", () => {
   it("fails closed when provider settings or a trusted visitor identity are missing", async () => {
     delete process.env.RESEND_API_KEY;
-    expect(
-      await enquiryServer.processEnquiry(makeRequest(), makeEnquiry()),
-    ).toEqual({
+    expect(await processEnquiry(makeRequest(), makeEnquiry())).toEqual({
       status: "unavailable",
     });
 
     process.env.RESEND_API_KEY = "test-resend-key";
     expect(
-      await enquiryServer.processEnquiry(
-        makeRequest("not-an-ip"),
-        makeEnquiry(),
-      ),
+      await processEnquiry(makeRequest("not-an-ip"), makeEnquiry()),
     ).toEqual({ status: "unavailable" });
     expect(globalThis.fetch).toBeDefined();
   });
@@ -296,10 +297,10 @@ describe("processEnquiry", () => {
     const request = makeRequest("198.51.100.25");
     const enquiry = makeEnquiry();
 
-    expect(await enquiryServer.processEnquiry(request, enquiry)).toEqual({
+    expect(await processEnquiry(request, enquiry)).toEqual({
       status: "accepted",
     });
-    expect(await enquiryServer.processEnquiry(request, enquiry)).toEqual({
+    expect(await processEnquiry(request, enquiry)).toEqual({
       status: "already-accepted",
     });
     expect(fetchMock).toHaveBeenCalledTimes(1);
@@ -325,13 +326,11 @@ describe("processEnquiry", () => {
     const request = makeRequest("198.51.100.26");
 
     for (let index = 0; index < maxSubmissions; index += 1) {
-      expect(
-        await enquiryServer.processEnquiry(request, makeEnquiry()),
-      ).toEqual({
+      expect(await processEnquiry(request, makeEnquiry())).toEqual({
         status: "accepted",
       });
     }
-    expect(await enquiryServer.processEnquiry(request, makeEnquiry())).toEqual({
+    expect(await processEnquiry(request, makeEnquiry())).toEqual({
       status: "rate-limited",
     });
     expect(fetchMock).toHaveBeenCalledTimes(maxSubmissions);
@@ -345,13 +344,11 @@ describe("processEnquiry", () => {
     const request = makeRequest("198.51.100.27");
     const enquiry = makeEnquiry();
 
-    await expect(
-      enquiryServer.processEnquiry(request, enquiry),
-    ).rejects.toMatchObject({
+    await expect(processEnquiry(request, enquiry)).rejects.toMatchObject({
       name: "EnquiryInfrastructureError",
       stage: "delivery",
     });
-    expect(await enquiryServer.processEnquiry(request, enquiry)).toEqual({
+    expect(await processEnquiry(request, enquiry)).toEqual({
       status: "accepted",
     });
     expect(fetchMock).toHaveBeenCalledTimes(2);
@@ -367,13 +364,11 @@ describe("processEnquiry", () => {
     const request = makeRequest("198.51.100.28");
     const enquiry = makeEnquiry();
 
-    await expect(
-      enquiryServer.processEnquiry(request, enquiry),
-    ).rejects.toMatchObject({
+    await expect(processEnquiry(request, enquiry)).rejects.toMatchObject({
       stage: "delivery",
       providerStatus: 503,
     });
-    expect(await enquiryServer.processEnquiry(request, enquiry)).toEqual({
+    expect(await processEnquiry(request, enquiry)).toEqual({
       status: "accepted",
     });
     expect(fetchMock).toHaveBeenCalledTimes(2);
@@ -386,10 +381,10 @@ describe("processEnquiry", () => {
     const request = makeRequest("198.51.100.29");
     const enquiry = makeEnquiry();
 
-    expect(await enquiryServer.processEnquiry(request, enquiry)).toEqual({
+    expect(await processEnquiry(request, enquiry)).toEqual({
       status: "accepted",
     });
-    expect(await enquiryServer.processEnquiry(request, enquiry)).toEqual({
+    expect(await processEnquiry(request, enquiry)).toEqual({
       status: "already-accepted",
     });
     expect(
@@ -419,9 +414,9 @@ describe("processEnquiry", () => {
     const request = makeRequest("198.51.100.30");
     const enquiry = makeEnquiry();
 
-    const firstSubmission = enquiryServer.processEnquiry(request, enquiry);
+    const firstSubmission = processEnquiry(request, enquiry);
     await started;
-    expect(await enquiryServer.processEnquiry(request, enquiry)).toEqual({
+    expect(await processEnquiry(request, enquiry)).toEqual({
       status: "processing",
     });
     finishDelivery(new Response(null, { status: 200 }));
@@ -436,9 +431,7 @@ describe("processEnquiry", () => {
   it("reports invalid Redis configuration and Redis failures explicitly", async () => {
     process.env.UPSTASH_REDIS_REST_URL = "http://redis.example";
     process.env.UPSTASH_REDIS_REST_TOKEN = "redis-token";
-    expect(
-      await enquiryServer.processEnquiry(makeRequest(), makeEnquiry()),
-    ).toEqual({
+    expect(await processEnquiry(makeRequest(), makeEnquiry())).toEqual({
       status: "unavailable",
     });
 
@@ -447,7 +440,7 @@ describe("processEnquiry", () => {
       .spyOn(globalThis, "fetch")
       .mockRejectedValue(new Error("Redis connection failed"));
     await expect(
-      enquiryServer.processEnquiry(makeRequest("198.51.100.31"), makeEnquiry()),
+      processEnquiry(makeRequest("198.51.100.31"), makeEnquiry()),
     ).rejects.toBeInstanceOf(enquiryServer.EnquiryInfrastructureError);
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
@@ -474,10 +467,7 @@ describe("processEnquiry", () => {
     for (const [index, badResponse] of badResponses.entries()) {
       jest.spyOn(globalThis, "fetch").mockResolvedValueOnce(badResponse);
       await expect(
-        enquiryServer.processEnquiry(
-          makeRequest(`198.51.100.${40 + index}`),
-          makeEnquiry(),
-        ),
+        processEnquiry(makeRequest(`198.51.100.${40 + index}`), makeEnquiry()),
       ).rejects.toMatchObject({ stage: "rate-limit" });
       jest.restoreAllMocks();
     }

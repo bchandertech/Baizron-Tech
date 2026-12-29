@@ -6,6 +6,8 @@ import { Header } from "@/components/layout/site-header";
 import shellStyles from "@/components/layout/site-shell.module.css";
 import styles from "./privacy-policy.module.css";
 
+export const dynamic = "force-static";
+
 export const metadata: Metadata = {
   title: "Privacy Policy | Baizron Technology",
   description:

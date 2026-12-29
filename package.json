@@ -8,6 +8,10 @@
     "build:production": "node scripts/next-command.mjs build:production",
     "cloudflare:build": "node scripts/next-command.mjs build:cloudflare && opennextjs-cloudflare build --skipNextBuild && node scripts/patch-cloudflare-response-cache.mjs",
     "cloudflare:preview": "node scripts/next-command.mjs build:cloudflare:preview && opennextjs-cloudflare build --skipNextBuild && node scripts/patch-cloudflare-response-cache.mjs && opennextjs-cloudflare preview",
+    "static:build": "node scripts/next-command.mjs build:static && node scripts/patch-static-assets.mjs",
+    "static:build:production": "node scripts/next-command.mjs build:static:production && node scripts/patch-static-assets.mjs",
+    "static:preview": "npm run static:build && wrangler dev --config wrangler.static.jsonc",
+    "static:worker:check": "wrangler deploy --dry-run --outdir .wrangler-static-check --config wrangler.static.jsonc",
     "start": "node scripts/next-command.mjs start",
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit --pretty false",
@@ -19,7 +23,7 @@
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
     "test:e2e:install": "playwright install --with-deps chromium",
-    "check:pending": "tsx scripts/check-pending.mjs",
+    "check:pending": "node scripts/check-pending.mjs",
     "audit": "npm audit --audit-level=high"
   },
   "dependencies": {

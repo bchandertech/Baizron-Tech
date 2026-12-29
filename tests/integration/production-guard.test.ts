@@ -3,26 +3,22 @@ import process from "node:process";
 import { describe, expect, it } from "@jest/globals";
 
 function runPendingGuard(deployEnvironment: string) {
-  return spawnSync(
-    process.execPath,
-    ["--import", "tsx", "scripts/check-pending.mjs"],
-    {
-      cwd: process.cwd(),
-      encoding: "utf8",
-      env: {
-        ...process.env,
-        DEPLOY_ENV: deployEnvironment,
-        NEXT_PUBLIC_BUSINESS_EMAIL: "",
-        NEXT_PUBLIC_BUSINESS_EMAIL_VERIFIED: "",
-        NEXT_PUBLIC_WHATSAPP_VERIFIED: "false",
-        RESEND_API_KEY: "",
-        RESEND_FROM_EMAIL: "",
-        UPSTASH_REDIS_REST_URL: "",
-        UPSTASH_REDIS_REST_TOKEN: "",
-        ENQUIRY_RATE_LIMIT_SECRET: "",
-      },
+  return spawnSync(process.execPath, ["scripts/check-pending.mjs"], {
+    cwd: process.cwd(),
+    encoding: "utf8",
+    env: {
+      ...process.env,
+      DEPLOY_ENV: deployEnvironment,
+      NEXT_PUBLIC_BUSINESS_EMAIL: "",
+      NEXT_PUBLIC_BUSINESS_EMAIL_VERIFIED: "",
+      NEXT_PUBLIC_WHATSAPP_VERIFIED: "false",
+      RESEND_API_KEY: "",
+      RESEND_FROM_EMAIL: "",
+      UPSTASH_REDIS_REST_URL: "",
+      UPSTASH_REDIS_REST_TOKEN: "",
+      ENQUIRY_RATE_LIMIT_SECRET: "",
     },
-  );
+  });
 }
 
 describe("production pending-value guard", () => {

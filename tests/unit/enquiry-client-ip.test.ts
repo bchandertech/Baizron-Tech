@@ -36,10 +36,14 @@ describe("getRateLimitClientIdentity", () => {
     });
 
     expect(
-      getRateLimitClientIdentity(request, {
-        nodeEnvironment: "production",
-        deployEnvironment: undefined,
-      }),
+      getRateLimitClientIdentity(
+        request,
+        {
+          nodeEnvironment: "production",
+          deployEnvironment: undefined,
+        },
+        true,
+      ),
     ).toBe("198.51.100.10");
   });
 
@@ -48,6 +52,7 @@ describe("getRateLimitClientIdentity", () => {
       getRateLimitClientIdentity(
         makeRequest({ "cf-connecting-ip": "2001:db8::10" }),
         { nodeEnvironment: "production", deployEnvironment: undefined },
+        true,
       ),
     ).toBe("2001:db8::10");
   });
@@ -64,10 +69,14 @@ describe("getRateLimitClientIdentity", () => {
     }
 
     expect(
-      getRateLimitClientIdentity(makeRequest(headers), {
-        nodeEnvironment: "production",
-        deployEnvironment: undefined,
-      }),
+      getRateLimitClientIdentity(
+        makeRequest(headers),
+        {
+          nodeEnvironment: "production",
+          deployEnvironment: undefined,
+        },
+        true,
+      ),
     ).toBeNull();
   });
 
@@ -78,10 +87,14 @@ describe("getRateLimitClientIdentity", () => {
     });
 
     expect(
-      getRateLimitClientIdentity(request, {
-        nodeEnvironment: "production",
-        deployEnvironment: undefined,
-      }),
+      getRateLimitClientIdentity(
+        request,
+        {
+          nodeEnvironment: "production",
+          deployEnvironment: undefined,
+        },
+        true,
+      ),
     ).toBeNull();
   });
 
