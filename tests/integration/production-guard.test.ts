@@ -12,6 +12,14 @@ function runPendingGuard(deployEnvironment: string) {
       env: {
         ...process.env,
         DEPLOY_ENV: deployEnvironment,
+        NEXT_PUBLIC_BUSINESS_EMAIL: "",
+        NEXT_PUBLIC_BUSINESS_EMAIL_VERIFIED: "",
+        NEXT_PUBLIC_WHATSAPP_VERIFIED: "false",
+        RESEND_API_KEY: "",
+        RESEND_FROM_EMAIL: "",
+        UPSTASH_REDIS_REST_URL: "",
+        UPSTASH_REDIS_REST_TOKEN: "",
+        ENQUIRY_RATE_LIMIT_SECRET: "",
       },
     },
   );
@@ -30,7 +38,17 @@ describe("production pending-value guard", () => {
 
     expect(result.status).toBe(1);
     expect(result.stderr).toContain("Production build blocked");
-    expect(result.stderr).toContain("phone");
-    expect(result.stderr).toContain("heroContentApproval");
+    for (const requiredValue of [
+      "email",
+      "RESEND_API_KEY",
+      "RESEND_FROM_EMAIL",
+      "UPSTASH_REDIS_REST_URL",
+      "UPSTASH_REDIS_REST_TOKEN",
+      "ENQUIRY_RATE_LIMIT_SECRET",
+    ]) {
+      expect(result.stderr).toContain(requiredValue);
+    }
+    expect(result.stderr).not.toContain("phone");
+    expect(result.stderr).not.toContain("heroContentApproval");
   });
 });

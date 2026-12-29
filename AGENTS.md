@@ -15,3 +15,8 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Language
+
+- Use English for all project content, including UI text, documentation, comments, and tests. Do not add Hindi content.
+- Respond to the user in English, even if they write in another language, unless they explicitly request a translation.
