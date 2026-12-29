@@ -39,7 +39,7 @@ describe("getRateLimitClientIdentity", () => {
       getRateLimitClientIdentity(request, {
         nodeEnvironment: "production",
         deployEnvironment: undefined,
-      }),
+      }, true),
     ).toBe("198.51.100.10");
   });
 
@@ -48,6 +48,7 @@ describe("getRateLimitClientIdentity", () => {
       getRateLimitClientIdentity(
         makeRequest({ "cf-connecting-ip": "2001:db8::10" }),
         { nodeEnvironment: "production", deployEnvironment: undefined },
+        true,
       ),
     ).toBe("2001:db8::10");
   });
@@ -67,7 +68,7 @@ describe("getRateLimitClientIdentity", () => {
       getRateLimitClientIdentity(makeRequest(headers), {
         nodeEnvironment: "production",
         deployEnvironment: undefined,
-      }),
+      }, true),
     ).toBeNull();
   });
 
@@ -81,7 +82,7 @@ describe("getRateLimitClientIdentity", () => {
       getRateLimitClientIdentity(request, {
         nodeEnvironment: "production",
         deployEnvironment: undefined,
-      }),
+      }, true),
     ).toBeNull();
   });
 

@@ -6,11 +6,17 @@ const requestedCommand = process.argv[2];
 const isCloudflareBuild =
   requestedCommand === "build:cloudflare" ||
   requestedCommand === "build:cloudflare:preview";
+const isStaticBuild =
+  requestedCommand === "build:static" ||
+  requestedCommand === "build:static:production";
 const isProductionBuild =
   requestedCommand === "build:production" ||
-  requestedCommand === "build:cloudflare";
+  requestedCommand === "build:cloudflare" ||
+  requestedCommand === "build:static:production";
 const command =
-  isProductionBuild || isCloudflareBuild ? "build" : requestedCommand;
+  isProductionBuild || isCloudflareBuild || isStaticBuild
+    ? "build"
+    : requestedCommand;
 
 if (command !== "build" && command !== "start") {
   throw new Error(
@@ -28,6 +34,7 @@ const deploymentEnvironment = isProductionBuild
 const env = {
   ...process.env,
   DEPLOY_ENV: deploymentEnvironment,
+  ...(isStaticBuild ? { NEXT_STATIC_EXPORT: "true" } : {}),
   ...(isCloudflareBuild
     ? {
         NEXT_PRIVATE_STANDALONE: "true",
@@ -60,11 +67,13 @@ function run(executable, args, shell = false) {
 }
 
 if (isProductionBuild) {
-  const validationStatus = run(
-    "npm",
-    ["run", "check:pending"],
-    process.platform === "win32",
-  );
+  const validationStatus = isStaticBuild
+    ? run(process.execPath, [
+        fileURLToPath(
+          new URL("../scripts/check-static-pending.mjs", import.meta.url),
+        ),
+      ])
+    : run("npm", ["run", "check:pending"], process.platform === "win32");
   if (validationStatus !== 0) {
     process.exitCode = validationStatus;
   } else {

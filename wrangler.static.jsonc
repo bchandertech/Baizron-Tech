@@ -1,0 +1,27 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "baizron-technology",
+  "main": "workers/enquiry.ts",
+  "compatibility_date": "2026-12-06",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "routes": [{ "pattern": "baizron.com", "custom_domain": true }],
+  "assets": {
+    "directory": "out",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
+    "not_found_handling": "404-page"
+  },
+  "workers_dev": false,
+  "preview_urls": false,
+  "keep_vars": true,
+  "vars": {
+    "BUSINESS_EMAIL": "contact@baizron.com"
+  },
+  "secrets": {
+    "required": [
+      "RESEND_API_KEY",
+      "UPSTASH_REDIS_REST_TOKEN",
+      "ENQUIRY_RATE_LIMIT_SECRET"
+    ]
+  }
+}

@@ -3,6 +3,8 @@ import { isIndexableDeployment } from "@/config/site";
 
 const isProductionDeployment = isIndexableDeployment();
 
+export const dynamic = "force-static";
+
 export default function robots(): MetadataRoute.Robots {
   if (!isProductionDeployment) {
     return {

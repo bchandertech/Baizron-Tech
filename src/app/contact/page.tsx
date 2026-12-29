@@ -3,6 +3,8 @@ import { ContactPage } from "@/components/sections/contact-page";
 import { siteChannels, siteConfig, siteIdentity } from "@/config/site";
 import { defaultSocialImage } from "@/config/social-metadata";
 
+export const dynamic = "force-static";
+
 export const metadata: Metadata = {
   title: "Contact Baizron Technology | Let's Discuss Your Project",
   description:

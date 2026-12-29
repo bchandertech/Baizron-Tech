@@ -22,6 +22,8 @@ import styles from "./article-page.module.css";
 
 type InsightRouteProps = PageProps<"/blog/[slug]">;
 
+export const dynamic = "force-static";
+
 function includeDrafts() {
   return process.env.NODE_ENV === "development";
 }
@@ -34,9 +36,10 @@ function formatPublishedDate(date: string) {
 }
 
 export function generateStaticParams() {
-  return getVisibleInsights(includeDrafts()).map((article) => ({
+  const params = getVisibleInsights(includeDrafts()).map((article) => ({
     slug: article.slug,
   }));
+  return params.length > 0 ? params : [{ slug: "__no-published-articles__" }];
 }
 
 export const dynamicParams = false;

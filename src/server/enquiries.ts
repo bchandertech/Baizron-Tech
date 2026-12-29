@@ -1,7 +1,6 @@
 import { createHash, createHmac } from "node:crypto";
 import { isIP } from "node:net";
 import { getConfirmedValue, serviceCatalogue, siteConfig } from "@/config/site";
-import { getCloudflareContext } from "./cloudflare-context";
 import {
   isValidEnquiryEmailAddress,
   validateEnquiryContactFields,
@@ -37,6 +36,11 @@ type EnquiryRuntimeConfiguration = Readonly<{
   recipientEmail: string;
   rateLimitSecret: string;
   redis: RedisConfiguration | null;
+}>;
+
+export type EnquiryWorkerRuntime = Readonly<{
+  bindings: Readonly<Record<string, string | undefined>>;
+  clientIp: string | undefined;
 }>;
 
 type LocalEntry = {
@@ -94,25 +98,18 @@ export function getRateLimitClientIdentity(
     nodeEnvironment: process.env.NODE_ENV,
     deployEnvironment: process.env.DEPLOY_ENV,
   },
+  hasCloudflareContext = false,
 ): string | null {
   if (runtimeEnvironment.nodeEnvironment !== "production") {
     return localRateLimitIdentity;
   }
 
-  try {
-    const context = getCloudflareContext();
-    if (!context || typeof context.env !== "object" || context.env === null) {
-      throw new EnquiryInfrastructureError("rate-limit");
-    }
-  } catch (error) {
+  if (!hasCloudflareContext) {
     if (
       runtimeEnvironment.deployEnvironment === "preview" ||
       runtimeEnvironment.deployEnvironment === "local-preview"
     ) {
       return localRateLimitIdentity;
-    }
-    if (error instanceof EnquiryInfrastructureError) {
-      throw error;
     }
     throw new EnquiryInfrastructureError("rate-limit");
   }
@@ -256,13 +253,18 @@ export async function readEnquiryRequest(
   }
 }
 
-function getRuntimeConfiguration(): EnquiryRuntimeConfiguration | null {
-  const resendApiKey = process.env.RESEND_API_KEY?.trim();
-  const fromEmail = process.env.RESEND_FROM_EMAIL?.trim();
-  const recipientEmail = getConfirmedValue(siteConfig.email);
-  const rateLimitSecret = process.env.ENQUIRY_RATE_LIMIT_SECRET?.trim();
-  const redisUrl = process.env.UPSTASH_REDIS_REST_URL?.trim();
-  const redisToken = process.env.UPSTASH_REDIS_REST_TOKEN?.trim();
+function getRuntimeConfiguration(
+  environment: Readonly<Record<string, string | undefined>> = process.env,
+): EnquiryRuntimeConfiguration | null {
+  const resendApiKey = environment.RESEND_API_KEY?.trim();
+  const fromEmail = environment.RESEND_FROM_EMAIL?.trim();
+  const configuredEmail = environment.NEXT_PUBLIC_BUSINESS_EMAIL?.trim();
+  const recipientEmail = configuredEmail
+    ? configuredEmail
+    : getConfirmedValue(siteConfig.email);
+  const rateLimitSecret = environment.ENQUIRY_RATE_LIMIT_SECRET?.trim();
+  const redisUrl = environment.UPSTASH_REDIS_REST_URL?.trim();
+  const redisToken = environment.UPSTASH_REDIS_REST_TOKEN?.trim();
 
   if (
     !resendApiKey ||
@@ -291,9 +293,9 @@ function getRuntimeConfiguration(): EnquiryRuntimeConfiguration | null {
   }
 
   const isProduction =
-    process.env.NODE_ENV === "production" &&
-    process.env.DEPLOY_ENV !== "preview" &&
-    process.env.DEPLOY_ENV !== "local-preview";
+    environment.NODE_ENV === "production" &&
+    environment.DEPLOY_ENV !== "preview" &&
+    environment.DEPLOY_ENV !== "local-preview";
   if (isProduction && (!redisUrl || !redisToken)) {
     return null;
   }
@@ -352,15 +354,6 @@ function purgeExpired(entries: Map<string, LocalEntry>, now: number) {
       entries.delete(key);
     }
   }
-}
-
-function hashClientIp(request: Request, secret: string): string | null {
-  const clientIdentity = getRateLimitClientIdentity(request);
-  if (!clientIdentity) {
-    return null;
-  }
-
-  return createHmac("sha256", secret).update(clientIdentity).digest("hex");
 }
 
 function hashSubmissionId(submissionId: string): string {
@@ -590,6 +583,7 @@ async function sendEnquiryNotification(
 export async function processEnquiry(
   request: Request,
   enquiry: EnquirySubmission,
+  workerRuntime?: EnquiryWorkerRuntime,
 ): Promise<
   | { status: "accepted" }
   | { status: "rate-limited" }
@@ -598,12 +592,41 @@ export async function processEnquiry(
   | { status: "conflict" }
   | { status: "unavailable" }
 > {
-  const configuration = getRuntimeConfiguration();
+  const environment = workerRuntime?.bindings ?? process.env;
+  const configuration = getRuntimeConfiguration(environment);
   if (!configuration) {
     return { status: "unavailable" };
   }
 
-  const clientIpHash = hashClientIp(request, configuration.rateLimitSecret);
+  const runtimeEnvironment = {
+    nodeEnvironment: environment.NODE_ENV ?? "production",
+    deployEnvironment: environment.DEPLOY_ENV ?? "production",
+  };
+  const identity = workerRuntime
+    ? getRateLimitClientIdentity(
+        new Request(request, {
+          headers: new Headers(request.headers),
+        }),
+        runtimeEnvironment,
+        true,
+      )
+    : getRateLimitClientIdentity(request, runtimeEnvironment);
+  const clientIpHash = workerRuntime
+    ? (workerRuntime.clientIp &&
+        workerRuntime.clientIp.length <= 100 &&
+        !workerRuntime.clientIp.includes(",") &&
+        workerRuntime.clientIp.toLowerCase() !== crossZoneWorkerIp &&
+        !request.headers.has("cf-worker") &&
+        isIP(workerRuntime.clientIp) !== 0
+        ? createHmac("sha256", configuration.rateLimitSecret)
+            .update(workerRuntime.clientIp)
+            .digest("hex")
+        : null)
+    : identity
+      ? createHmac("sha256", configuration.rateLimitSecret)
+          .update(identity)
+          .digest("hex")
+      : null;
   if (!clientIpHash) {
     return { status: "unavailable" };
   }

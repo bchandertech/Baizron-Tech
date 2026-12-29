@@ -5,7 +5,7 @@ import { describe, expect, it } from "@jest/globals";
 function runPendingGuard(deployEnvironment: string) {
   return spawnSync(
     process.execPath,
-    ["--import", "tsx", "scripts/check-pending.mjs"],
+    ["scripts/check-pending.mjs"],
     {
       cwd: process.cwd(),
       encoding: "utf8",

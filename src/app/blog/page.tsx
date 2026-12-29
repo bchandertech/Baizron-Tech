@@ -16,6 +16,8 @@ import {
 import { defaultSocialImage } from "@/config/social-metadata";
 import InsightsPage, { type InsightCardData } from "./insights-page";
 
+export const dynamic = "force-static";
+
 const isIndexable =
   isIndexableDeployment() && getPublishedInsights().length > 0;
 

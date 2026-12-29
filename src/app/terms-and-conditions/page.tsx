@@ -21,6 +21,8 @@ const termsDescription =
 const termsCanonical = "https://baizron.com/terms-and-conditions";
 const isIndexable = isIndexableDeployment();
 
+export const dynamic = "force-static";
+
 export const metadata: Metadata = {
   title: termsTitle,
   description: termsDescription,
