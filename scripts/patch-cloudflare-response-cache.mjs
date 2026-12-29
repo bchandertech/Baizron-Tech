@@ -3,11 +3,12 @@ import { patchCode } from "@opennextjs/aws/build/patch/astCodePatcher.js";
 
 const workerHandlerPath = ".open-next/server-functions/default/handler.mjs";
 const workerHandler = await readFile(workerHandlerPath, "utf8");
-const pendingLookups = workerHandler.match(/this\.pending\.get\(/g)?.length ?? 0;
+const pendingLookups =
+  workerHandler.match(/this\.pending\.get\(/g)?.length ?? 0;
 const patchMarker = "/* baizron-response-cache-batcher-patch:v1 */";
-const patchMarkerCount = workerHandler.match(
-  /\/\* baizron-response-cache-batcher-patch:v1 \*\//g,
-)?.length ?? 0;
+const patchMarkerCount =
+  workerHandler.match(/\/\* baizron-response-cache-batcher-patch:v1 \*\//g)
+    ?.length ?? 0;
 const completionMarker = workerHandler.match(
   /\/\* baizron-response-cache-patch:v1 count=(\d+) \*\/\s*$/,
 );
@@ -63,9 +64,10 @@ if (pendingLookups === 0) {
   );
   const remainingPendingLookups =
     patchedWorkerHandler.match(/this\.pending\.get\(/g)?.length ?? 0;
-  const patchedMarkerCount = patchedWorkerHandler.match(
-    /\/\* baizron-response-cache-batcher-patch:v1 \*\//g,
-  )?.length ?? 0;
+  const patchedMarkerCount =
+    patchedWorkerHandler.match(
+      /\/\* baizron-response-cache-batcher-patch:v1 \*\//g,
+    )?.length ?? 0;
 
   if (
     patchedWorkerHandler === workerHandler ||
