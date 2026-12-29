@@ -22,7 +22,8 @@ const enquiryWorker = {
         headers: {
           Allow: "POST",
           "Cache-Control": "no-store",
-          "Content-Security-Policy": "base-uri 'self'; form-action 'self'; object-src 'none'; frame-ancestors 'none'",
+          "Content-Security-Policy":
+            "base-uri 'self'; form-action 'self'; object-src 'none'; frame-ancestors 'none'",
           "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
           "Referrer-Policy": "strict-origin-when-cross-origin",
           "X-Content-Type-Options": "nosniff",

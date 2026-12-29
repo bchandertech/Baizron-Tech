@@ -36,10 +36,14 @@ describe("getRateLimitClientIdentity", () => {
     });
 
     expect(
-      getRateLimitClientIdentity(request, {
-        nodeEnvironment: "production",
-        deployEnvironment: undefined,
-      }, true),
+      getRateLimitClientIdentity(
+        request,
+        {
+          nodeEnvironment: "production",
+          deployEnvironment: undefined,
+        },
+        true,
+      ),
     ).toBe("198.51.100.10");
   });
 
@@ -65,10 +69,14 @@ describe("getRateLimitClientIdentity", () => {
     }
 
     expect(
-      getRateLimitClientIdentity(makeRequest(headers), {
-        nodeEnvironment: "production",
-        deployEnvironment: undefined,
-      }, true),
+      getRateLimitClientIdentity(
+        makeRequest(headers),
+        {
+          nodeEnvironment: "production",
+          deployEnvironment: undefined,
+        },
+        true,
+      ),
     ).toBeNull();
   });
 
@@ -79,10 +87,14 @@ describe("getRateLimitClientIdentity", () => {
     });
 
     expect(
-      getRateLimitClientIdentity(request, {
-        nodeEnvironment: "production",
-        deployEnvironment: undefined,
-      }, true),
+      getRateLimitClientIdentity(
+        request,
+        {
+          nodeEnvironment: "production",
+          deployEnvironment: undefined,
+        },
+        true,
+      ),
     ).toBeNull();
   });
 

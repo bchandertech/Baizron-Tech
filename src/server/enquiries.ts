@@ -612,16 +612,16 @@ export async function processEnquiry(
       )
     : getRateLimitClientIdentity(request, runtimeEnvironment);
   const clientIpHash = workerRuntime
-    ? (workerRuntime.clientIp &&
-        workerRuntime.clientIp.length <= 100 &&
-        !workerRuntime.clientIp.includes(",") &&
-        workerRuntime.clientIp.toLowerCase() !== crossZoneWorkerIp &&
-        !request.headers.has("cf-worker") &&
-        isIP(workerRuntime.clientIp) !== 0
-        ? createHmac("sha256", configuration.rateLimitSecret)
-            .update(workerRuntime.clientIp)
-            .digest("hex")
-        : null)
+    ? workerRuntime.clientIp &&
+      workerRuntime.clientIp.length <= 100 &&
+      !workerRuntime.clientIp.includes(",") &&
+      workerRuntime.clientIp.toLowerCase() !== crossZoneWorkerIp &&
+      !request.headers.has("cf-worker") &&
+      isIP(workerRuntime.clientIp) !== 0
+      ? createHmac("sha256", configuration.rateLimitSecret)
+          .update(workerRuntime.clientIp)
+          .digest("hex")
+      : null
     : identity
       ? createHmac("sha256", configuration.rateLimitSecret)
           .update(identity)

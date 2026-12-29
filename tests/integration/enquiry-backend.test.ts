@@ -279,18 +279,13 @@ describe("enquiry payload validation", () => {
 describe("processEnquiry", () => {
   it("fails closed when provider settings or a trusted visitor identity are missing", async () => {
     delete process.env.RESEND_API_KEY;
-    expect(
-      await processEnquiry(makeRequest(), makeEnquiry()),
-    ).toEqual({
+    expect(await processEnquiry(makeRequest(), makeEnquiry())).toEqual({
       status: "unavailable",
     });
 
     process.env.RESEND_API_KEY = "test-resend-key";
     expect(
-      await processEnquiry(
-        makeRequest("not-an-ip"),
-        makeEnquiry(),
-      ),
+      await processEnquiry(makeRequest("not-an-ip"), makeEnquiry()),
     ).toEqual({ status: "unavailable" });
     expect(globalThis.fetch).toBeDefined();
   });
@@ -331,9 +326,7 @@ describe("processEnquiry", () => {
     const request = makeRequest("198.51.100.26");
 
     for (let index = 0; index < maxSubmissions; index += 1) {
-      expect(
-        await processEnquiry(request, makeEnquiry()),
-      ).toEqual({
+      expect(await processEnquiry(request, makeEnquiry())).toEqual({
         status: "accepted",
       });
     }
@@ -351,9 +344,7 @@ describe("processEnquiry", () => {
     const request = makeRequest("198.51.100.27");
     const enquiry = makeEnquiry();
 
-    await expect(
-      processEnquiry(request, enquiry),
-    ).rejects.toMatchObject({
+    await expect(processEnquiry(request, enquiry)).rejects.toMatchObject({
       name: "EnquiryInfrastructureError",
       stage: "delivery",
     });
@@ -373,9 +364,7 @@ describe("processEnquiry", () => {
     const request = makeRequest("198.51.100.28");
     const enquiry = makeEnquiry();
 
-    await expect(
-      processEnquiry(request, enquiry),
-    ).rejects.toMatchObject({
+    await expect(processEnquiry(request, enquiry)).rejects.toMatchObject({
       stage: "delivery",
       providerStatus: 503,
     });
@@ -442,9 +431,7 @@ describe("processEnquiry", () => {
   it("reports invalid Redis configuration and Redis failures explicitly", async () => {
     process.env.UPSTASH_REDIS_REST_URL = "http://redis.example";
     process.env.UPSTASH_REDIS_REST_TOKEN = "redis-token";
-    expect(
-      await processEnquiry(makeRequest(), makeEnquiry()),
-    ).toEqual({
+    expect(await processEnquiry(makeRequest(), makeEnquiry())).toEqual({
       status: "unavailable",
     });
 
@@ -480,10 +467,7 @@ describe("processEnquiry", () => {
     for (const [index, badResponse] of badResponses.entries()) {
       jest.spyOn(globalThis, "fetch").mockResolvedValueOnce(badResponse);
       await expect(
-        processEnquiry(
-          makeRequest(`198.51.100.${40 + index}`),
-          makeEnquiry(),
-        ),
+        processEnquiry(makeRequest(`198.51.100.${40 + index}`), makeEnquiry()),
       ).rejects.toMatchObject({ stage: "rate-limit" });
       jest.restoreAllMocks();
     }

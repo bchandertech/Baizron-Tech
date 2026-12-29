@@ -7,7 +7,8 @@ const files = [];
 async function collect(directory, relative = "") {
   for (const entry of await readdir(directory, { withFileTypes: true })) {
     const child = relative ? `${relative}/${entry.name}` : entry.name;
-    if (entry.isDirectory()) await collect(path.join(directory, entry.name), child);
+    if (entry.isDirectory())
+      await collect(path.join(directory, entry.name), child);
     else files.push(child);
   }
 }
@@ -16,7 +17,9 @@ await collect(outputDirectory);
 const redirects = new Map();
 for (const file of files) {
   const segments = file.split("/");
-  const segmentIndex = segments.findIndex((segment) => segment.startsWith("__next."));
+  const segmentIndex = segments.findIndex((segment) =>
+    segment.startsWith("__next."),
+  );
   if (segmentIndex < 0) continue;
 
   const route = segments.slice(0, segmentIndex);
