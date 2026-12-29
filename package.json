@@ -4,9 +4,11 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "prebuild": "npm run check:pending",
-    "build": "next build",
-    "start": "serve out --no-clipboard",
+    "build": "node scripts/next-command.mjs build",
+    "build:production": "node scripts/next-command.mjs build:production",
+    "cloudflare:build": "node scripts/next-command.mjs build:cloudflare && opennextjs-cloudflare build --skipNextBuild",
+    "cloudflare:preview": "node scripts/next-command.mjs build:cloudflare:preview && opennextjs-cloudflare build --skipNextBuild && opennextjs-cloudflare preview",
+    "start": "node scripts/next-command.mjs start",
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit --pretty false",
     "format": "prettier --write .",
@@ -30,6 +32,7 @@
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
     "@jest/globals": "30.5.2",
+    "@opennextjs/cloudflare": "^1.21.2",
     "@playwright/test": "1.66.1",
     "@tailwindcss/turbopack": "4.3.3",
     "@testing-library/dom": "10.4.2",
@@ -46,10 +49,10 @@
     "jest-environment-jsdom": "30.5.2",
     "prettier": "3.10.3",
     "prettier-plugin-tailwindcss": "0.8.1",
-    "serve": "14.2.8",
     "tailwindcss": "4.3.3",
     "tsx": "4.23.16",
-    "typescript": "5.9.3"
+    "typescript": "5.9.3",
+    "wrangler": "4.172.1"
   },
   "overrides": {
     "jsdom": "27.0.1",

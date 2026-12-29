@@ -1,0 +1,1236 @@
+.lab {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgb(119 148 184 / 28%);
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at 50% 43%, rgb(46 83 132 / 58%), transparent 58%),
+    radial-gradient(ellipse at 12% 76%, rgb(37 72 116 / 32%), transparent 42%),
+    linear-gradient(142deg, #1b3454, #142945 54%, #10223b);
+  box-shadow:
+    0 22px 56px rgb(7 18 35 / 24%),
+    inset 0 1px 0 rgb(255 255 255 / 8%);
+  --lab-x: 0px;
+  --lab-y: 0px;
+}
+
+.labHeader {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 11px 16px 0;
+}
+
+.labIdentity {
+  min-width: 0;
+}
+
+.labBrand {
+  display: block;
+  color: #e5c95d;
+  font-family: var(--font-technical);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.15rem;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.labHeader h3 {
+  margin: 0.2rem 0 0;
+  color: #fff;
+  font-family: var(--font-heading);
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.labActions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.simulationStatus {
+  border: 1px solid rgb(175 197 224 / 25%);
+  border-radius: 999px;
+  background: rgb(10 25 45 / 36%);
+  padding: 0.35rem 0.6rem;
+  color: #d4deeb;
+  font-family: var(--font-technical);
+  font-size: 0.52rem;
+  font-weight: 600;
+  letter-spacing: 0.055rem;
+  white-space: nowrap;
+}
+
+.simulationStatus::before {
+  display: inline-block;
+  width: 0.34rem;
+  height: 0.34rem;
+  margin-right: 0.36rem;
+  border-radius: 50%;
+  background: var(--color-gold);
+  box-shadow: 0 0 8px rgb(212 175 55 / 35%);
+  content: "";
+}
+
+.scene {
+  display: block;
+  width: min(100%, 680px);
+  height: auto;
+  margin: 0 auto;
+  overflow: visible;
+  transform: translate3d(var(--lab-x), var(--lab-y), 0) perspective(1000px)
+    rotateX(-0.25deg);
+  transform-origin: center;
+  transition: transform 220ms ease-out;
+}
+
+.roomShell {
+  fill: #132843;
+  stroke: #587496;
+  stroke-width: 1.2;
+}
+
+.roomWall {
+  fill: url("#lab-room");
+  stroke: #4a6688;
+  stroke-width: 1.2;
+}
+
+.roomBeam {
+  fill: none;
+  stroke: #6b88a9;
+  stroke-width: 1;
+  opacity: 0.38;
+}
+
+.ambientGlow {
+  fill: url("#lab-ambient");
+}
+
+.floor {
+  fill: #12243c;
+  stroke: #8096b0;
+  stroke-width: 1.4;
+}
+
+.floorGrid {
+  fill: none;
+  stroke: #8296ae;
+  stroke-width: 1;
+  stroke-dasharray: 2 8;
+  opacity: 0.28;
+}
+
+.floorTrack,
+.floorTrackInner {
+  fill: none;
+  stroke: #7490b0;
+  stroke-width: 1.4;
+  opacity: 0.44;
+}
+
+.floorTrackInner {
+  stroke: var(--color-gold);
+  stroke-width: 1;
+  stroke-dasharray: 3 10;
+  opacity: 0.34;
+}
+
+.floorRim {
+  fill: none;
+  stroke: #90a4bd;
+  stroke-width: 1.4;
+  opacity: 0.65;
+}
+
+.coreReflection {
+  fill: #6c8db3;
+  opacity: 0.12;
+  filter: blur(7px);
+}
+
+.network {
+  fill: none;
+}
+
+.networkLine,
+.networkLineSecondary {
+  fill: none;
+  stroke: #85a6ca;
+  stroke-width: 1.6;
+  stroke-dasharray: 5 7;
+  opacity: 0.48;
+  animation: networkFlow 6s linear infinite;
+}
+
+.networkLine:nth-of-type(2) {
+  animation-delay: -1.5s;
+}
+
+.networkLine:nth-of-type(3) {
+  animation-delay: -3s;
+}
+
+.networkLine:nth-of-type(4) {
+  animation-delay: -4.5s;
+}
+
+.networkLineSecondary {
+  stroke: #95a9c1;
+  stroke-width: 1;
+  stroke-dasharray: 2 8;
+  opacity: 0.31;
+}
+
+.dataPulse {
+  fill: #f0cc59;
+  stroke: #fff2bc;
+  stroke-width: 1.1;
+  filter: url("#lab-glow");
+}
+
+.pulseOne {
+  offset-path: path("M408 302 286 260");
+  animation: dataTravel 4.8s linear infinite;
+}
+
+.pulseTwo {
+  offset-path: path("M492 302 614 260");
+  animation: dataTravel 5.1s linear -1.3s infinite;
+}
+
+.pulseThree {
+  offset-path: path("M408 350 286 417");
+  animation: dataTravel 5s linear -2.6s infinite;
+}
+
+.pulseFour {
+  offset-path: path("M492 350 614 417");
+  animation: dataTravel 5.3s linear -3.9s infinite;
+}
+
+.workstation {
+  filter: url("#lab-shadow");
+}
+
+.worktableShadow {
+  fill: rgb(5 16 31 / 48%);
+}
+
+.worktableTop {
+  fill: #395473;
+  stroke: #7890ad;
+  stroke-width: 1.3;
+}
+
+.worktableFace {
+  fill: #203b5b;
+  stroke: #607b9c;
+  stroke-width: 1;
+}
+
+.worktableLeg {
+  fill: #607a98;
+  stroke: #90a4bd;
+  stroke-width: 0.8;
+}
+
+.worktableLight {
+  fill: none;
+  stroke: #e1c760;
+  stroke-width: 1.3;
+  opacity: 0.78;
+}
+
+.projectorBeam {
+  fill: #7a9abd;
+  stroke: #c7dcf3;
+  stroke-width: 0.8;
+}
+
+.hologramScreen {
+  fill: url("#lab-hologram");
+  stroke: #a6c7e9;
+  stroke-width: 1.4;
+  filter: drop-shadow(0 0 8px rgb(115 175 228 / 15%));
+}
+
+.screenEdge,
+.screenGlint {
+  fill: none;
+  stroke: #c5ddf5;
+  stroke-width: 1.1;
+  opacity: 0.7;
+}
+
+.screenGlint {
+  stroke: #fff;
+  stroke-width: 1.8;
+  opacity: 0.42;
+}
+
+.screenLed {
+  fill: var(--color-gold);
+  filter: url("#lab-glow");
+}
+
+.screenTitle {
+  fill: #f2f7fd;
+  font-family: var(--font-technical);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.screenRule {
+  stroke: #b0c8e2;
+  stroke-width: 0.8;
+  opacity: 0.58;
+}
+
+.codePanel path,
+.codePreview,
+.workflowPath,
+.workflowPathSecondary,
+.designRule,
+.chartGrid,
+.metricBars {
+  fill: none;
+  stroke: #c8dbf0;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-dasharray: 68;
+  animation: screenData 4.2s ease-in-out infinite;
+}
+
+.codePanel path:nth-child(2) {
+  animation-delay: -0.5s;
+}
+
+.codePanel path:nth-child(3) {
+  animation-delay: -1s;
+}
+
+.codePanel path:nth-child(4) {
+  animation-delay: -1.5s;
+}
+
+.codePanel path:nth-child(5) {
+  animation-delay: -2s;
+}
+
+.codePanel .codeAccent {
+  fill: rgb(11 27 49 / 22%);
+  stroke: #9dc7ef;
+  stroke-width: 1.1;
+  stroke-dasharray: none;
+}
+
+.codePanel .codePreview {
+  stroke: #e7c95a;
+  stroke-width: 1.4;
+  stroke-dasharray: 68;
+}
+
+.codeCursor {
+  stroke: #f2d362;
+  stroke-width: 3;
+  stroke-linecap: round;
+  animation: cursorBlink 1s steps(2, start) infinite;
+}
+
+.screenNote,
+.screenMessage,
+.chartMetric {
+  fill: #c4d6e9;
+  font-family: var(--font-technical);
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.25px;
+}
+
+.screenMessage {
+  fill: #f1d574;
+  font-size: 7.6px;
+  animation: messageLight 3.5s ease-in-out infinite;
+}
+
+.workflowPath {
+  stroke: #b8d3ef;
+  stroke-width: 1.5;
+  stroke-dasharray: 6 4;
+  animation: workflowFlow 1.4s linear infinite;
+}
+
+.workflowPathSecondary {
+  stroke: #e3c95f;
+  stroke-width: 1.2;
+  stroke-dasharray: 5 5;
+  animation: workflowFlow 1.8s linear -0.6s infinite;
+}
+
+.workflowNode {
+  fill: #203d60;
+  stroke: #c2dbf4;
+  stroke-width: 1.5;
+  animation: nodeWake 3.2s ease-in-out infinite;
+}
+
+.workflowNode:nth-of-type(3) {
+  animation-delay: -0.8s;
+}
+
+.workflowNode:nth-of-type(4) {
+  animation-delay: -1.6s;
+}
+
+.workflowNode:nth-of-type(5) {
+  animation-delay: -2.4s;
+}
+
+.workflowGlyph {
+  fill: none;
+  stroke: #f1d574;
+  stroke-width: 1;
+  stroke-linecap: round;
+}
+
+.designCanvas {
+  fill: rgb(228 238 250 / 12%);
+  stroke: #c8dcef;
+  stroke-width: 1.1;
+}
+
+.designHero {
+  fill: rgb(133 174 219 / 39%);
+  stroke: #cadff4;
+  stroke-width: 0.7;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: designBuild 5s ease-in-out infinite;
+}
+
+.designRule {
+  stroke: #e3c95f;
+  stroke-width: 1.4;
+}
+
+.designTile {
+  fill: rgb(219 232 247 / 18%);
+  stroke: #bad2ec;
+  stroke-width: 0.9;
+  animation: tileBuild 4.8s ease-in-out infinite;
+}
+
+.designTile:last-of-type {
+  animation-delay: -1.2s;
+}
+
+.designSwatch {
+  fill: var(--color-gold);
+  stroke: #fff0b7;
+  stroke-width: 0.7;
+}
+
+.designSwatch:nth-of-type(2) {
+  fill: #8cb5e2;
+}
+
+.designSwatch:nth-of-type(3) {
+  fill: #dce8f6;
+}
+
+.chartGrid {
+  stroke: #b5cce4;
+  stroke-width: 0.8;
+  stroke-dasharray: none;
+  opacity: 0.52;
+}
+
+.chartLine {
+  fill: none;
+  stroke: #f0d36a;
+  stroke-width: 2.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 200;
+  stroke-dashoffset: 200;
+  animation: chartBuild 4.6s ease-in-out infinite;
+  filter: url("#lab-glow");
+}
+
+.chartPoint {
+  fill: #f1d366;
+  stroke: #fff4ca;
+  stroke-width: 1;
+  animation: nodeWake 2.8s ease-in-out infinite;
+}
+
+.metricBars {
+  stroke: #91bce8;
+  stroke-width: 2;
+  stroke-dasharray: 35;
+}
+
+.agentGroup {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  filter: url("#lab-shadow");
+  animation: agentFloat 6s ease-in-out infinite;
+}
+
+.farGrowth {
+  animation-delay: -1.5s;
+}
+
+.nearDesigner {
+  animation-delay: -3s;
+}
+
+.nearAutomation {
+  animation-delay: -4.5s;
+}
+
+.robot {
+  isolation: isolate;
+}
+
+.robotShadow {
+  fill: rgb(4 13 25 / 45%);
+  filter: blur(4px);
+}
+
+.legs {
+  fill: url("#lab-metal-edge");
+  stroke: #455d79;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.thigh {
+  fill: url("#lab-metal");
+}
+
+.knee {
+  fill: #7187a1;
+  stroke: #b8c8da;
+  stroke-width: 1.2;
+}
+
+.shin {
+  fill: url("#lab-metal");
+}
+
+.boot {
+  fill: #526a86;
+  stroke: #b4c5d8;
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+
+.legSeam {
+  fill: none;
+  stroke: #627995;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+.armGroup {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: armWork 3.5s ease-in-out infinite;
+}
+
+.armRight {
+  animation-delay: -1.4s;
+}
+
+.armTube {
+  fill: none;
+  stroke: url("#lab-metal-edge");
+  stroke-width: 14;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.armInlay {
+  fill: none;
+  stroke: #eff5fb;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.76;
+}
+
+.shoulderJoint {
+  fill: #8da1b8;
+  stroke: #d4dfeb;
+  stroke-width: 1.5;
+}
+
+.elbowJoint {
+  fill: #394f6c;
+  stroke: #d4af37;
+  stroke-width: 2;
+}
+
+.wristJoint {
+  fill: #d4af37;
+  stroke: #ffedaa;
+  stroke-width: 1;
+}
+
+.mechanicalHand {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fingerTap 1.9s ease-in-out infinite;
+}
+
+.palm {
+  fill: url("#lab-metal");
+  stroke: #435c79;
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+
+.finger {
+  fill: none;
+  stroke: #dae4ef;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.fingerJoint {
+  fill: #d4af37;
+}
+
+.torso {
+  fill: url("#lab-metal");
+  stroke: #435b77;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+
+.collar {
+  fill: #7188a3;
+  stroke: #d0dce9;
+  stroke-width: 1.2;
+}
+
+.chestArmor {
+  fill: #c4d0df;
+  stroke: #6b809a;
+  stroke-width: 1.4;
+}
+
+.chestInset {
+  fill: #243d5d;
+  stroke: #a6b8cc;
+  stroke-width: 1.2;
+}
+
+.chestCore {
+  fill: #d9b94d;
+  stroke: #fff2bc;
+  stroke-width: 1.3;
+  filter: url("#lab-glow");
+  animation: chestPulse 3.5s ease-in-out infinite;
+}
+
+.engineering .chestCore {
+  fill: #79aee8;
+}
+
+.automation .chestCore {
+  fill: #e1c251;
+}
+
+.design .chestCore {
+  fill: #a4b6d1;
+}
+
+.growth .chestCore {
+  fill: #7da58e;
+}
+
+.chestSeam,
+.vent {
+  fill: none;
+  stroke: #627995;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+.vent {
+  stroke-width: 1.8;
+}
+
+.waist {
+  fill: #879bb2;
+  stroke: #455d79;
+  stroke-width: 1.4;
+}
+
+.waistPanel {
+  fill: #223b5c;
+  stroke: #ccd9e7;
+  stroke-width: 1;
+}
+
+.statusLight {
+  fill: var(--color-gold);
+}
+
+.shoulderShell {
+  fill: url("#lab-metal");
+  stroke: #536c89;
+  stroke-width: 1.4;
+}
+
+.bodyMotion {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bodyShift 5s ease-in-out infinite;
+}
+
+.neck {
+  fill: #798ea8;
+  stroke: #405876;
+  stroke-width: 1.4;
+}
+
+.helmet {
+  fill: url("#lab-metal");
+  stroke: #475f7b;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+
+.helmetSide {
+  fill: none;
+  stroke: #899db5;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.visor {
+  fill: #11243f;
+  stroke: #91b9e0;
+  stroke-width: 1.5;
+}
+
+.visorLight {
+  fill: none;
+  stroke: #9bc9f3;
+  stroke-width: 2;
+  stroke-linecap: round;
+  filter: url("#lab-glow");
+}
+
+.sensor {
+  fill: none;
+  stroke: #f0d36a;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.jaw {
+  fill: none;
+  stroke: #687e98;
+  stroke-width: 1.4;
+}
+
+.templeDisk {
+  fill: #7c93ad;
+  stroke: #d0dbe8;
+  stroke-width: 1.4;
+}
+
+.headMotion {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: headTrack 6s ease-in-out infinite;
+}
+
+.blink {
+  fill: none;
+  stroke: #11243f;
+  stroke-width: 6;
+  stroke-linecap: round;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scaleY(0.02);
+  animation: blink 5.5s ease-in-out infinite;
+}
+
+.core {
+  transform-box: fill-box;
+  transform-origin: center;
+  filter: url("#lab-shadow");
+  animation: coreHover 6s ease-in-out infinite;
+}
+
+.coreShadow {
+  fill: rgb(3 11 23 / 43%);
+  filter: blur(5px);
+}
+
+.coreOrbit {
+  fill: none;
+  stroke: #a9c1dc;
+  stroke-width: 1.4;
+  stroke-dasharray: 44 12 7 12;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orbit 17s linear infinite;
+}
+
+.coreOrbitTilt {
+  stroke: #e3c44e;
+  stroke-width: 1.3;
+  stroke-dasharray: 8 13 30 16;
+  animation-direction: reverse;
+  animation-duration: 21s;
+}
+
+.coreAura {
+  fill: #6d8fb7;
+  fill-opacity: 0.18;
+  stroke: #a7bfdc;
+  stroke-width: 1;
+}
+
+.coreOuter {
+  fill: #1b3457;
+  stroke: #d7b848;
+  stroke-width: 2;
+}
+
+.coreSphere {
+  fill: url("#lab-core");
+  stroke: #e3effa;
+  stroke-width: 1.4;
+}
+
+.neuralPath {
+  fill: none;
+  stroke: #f1d572;
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  opacity: 0.83;
+  animation: neuralFlow 3.8s ease-in-out infinite;
+}
+
+.neuralNode {
+  fill: #f3d77a;
+  stroke: #fff1bb;
+  stroke-width: 0.8;
+  filter: url("#lab-glow");
+  animation: nodeWake 2.8s ease-in-out infinite;
+}
+
+.corePulse {
+  fill: none;
+  stroke: #e9c84d;
+  stroke-width: 1.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: corePulse 3.8s ease-out infinite;
+}
+
+.assembly {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: assemblyDrift 5s ease-in-out infinite;
+}
+
+.assemblyRay,
+.productPieces {
+  fill: none;
+  stroke: #e2c85d;
+  stroke-width: 1.4;
+  stroke-dasharray: 5 6;
+  animation: networkFlow 3.2s linear infinite;
+}
+
+.productFrame {
+  fill: url("#lab-hologram");
+  stroke: #b1d2ef;
+  stroke-width: 1.3;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: productBuild 8s ease-in-out infinite;
+}
+
+.productHeader {
+  fill: none;
+  stroke: #d3e3f3;
+  stroke-width: 1.2;
+  stroke-dasharray: 58;
+  animation: screenData 4.5s ease-in-out infinite;
+}
+
+.productHero,
+.productCard {
+  fill: rgb(138 182 227 / 48%);
+  stroke: #d4e5f6;
+  stroke-width: 0.8;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: productBuild 8s ease-in-out -1.1s infinite;
+}
+
+.productCard {
+  fill: rgb(238 244 250 / 26%);
+  animation-delay: -2s;
+}
+
+.messageBubble {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: messageSequence 12s ease-in-out infinite;
+}
+
+.message2 {
+  animation-delay: -9s;
+}
+
+.message3 {
+  animation-delay: -6s;
+}
+
+.message4 {
+  animation-delay: -3s;
+}
+
+.messageGlass,
+.messageTail {
+  fill: #193351;
+  stroke: #a7c0dc;
+  stroke-width: 1;
+}
+
+.messageTail {
+  stroke-linejoin: round;
+}
+
+.messageSignal {
+  fill: #e9ca57;
+}
+
+.messageText {
+  fill: #f4f7fb;
+  font-family: var(--font-technical);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.paused *,
+.paused *::before,
+.paused *::after {
+  animation-play-state: paused !important;
+}
+
+@keyframes networkFlow {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+@keyframes dataTravel {
+  to {
+    offset-distance: 100%;
+  }
+}
+
+@keyframes screenData {
+  0%,
+  100% {
+    stroke-dashoffset: 68;
+    opacity: 0.54;
+  }
+  48%,
+  78% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes cursorBlink {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes workflowFlow {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+@keyframes nodeWake {
+  0%,
+  100% {
+    opacity: 0.56;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes messageLight {
+  0%,
+  100% {
+    opacity: 0.68;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes designBuild {
+  0%,
+  18% {
+    opacity: 0.36;
+    transform: scaleY(0.68);
+  }
+  46%,
+  86% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+@keyframes tileBuild {
+  0%,
+  24% {
+    opacity: 0.3;
+    transform: translateY(4px);
+  }
+  52%,
+  90% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes chartBuild {
+  0%,
+  16% {
+    stroke-dashoffset: 200;
+  }
+  58%,
+  88% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes agentFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes armWork {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+  50% {
+    transform: translateY(-2px) rotate(-2deg);
+  }
+}
+
+@keyframes fingerTap {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(1px) scale(0.96);
+  }
+}
+
+@keyframes bodyShift {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-1px);
+  }
+}
+
+@keyframes headTrack {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  38%,
+  64% {
+    transform: rotate(2deg);
+  }
+}
+
+@keyframes blink {
+  0%,
+  91%,
+  96%,
+  100% {
+    transform: scaleY(0.02);
+  }
+  93%,
+  95% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes chestPulse {
+  0%,
+  100% {
+    opacity: 0.68;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes coreHover {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes neuralFlow {
+  0%,
+  100% {
+    opacity: 0.58;
+  }
+  48% {
+    opacity: 1;
+  }
+}
+
+@keyframes corePulse {
+  0% {
+    opacity: 0.5;
+    transform: scale(0.85);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.3);
+  }
+}
+
+@keyframes assemblyDrift {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes productBuild {
+  0%,
+  20% {
+    opacity: 0.22;
+    transform: scale(0.78);
+  }
+  46%,
+  82% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes messageSequence {
+  0%,
+  8% {
+    opacity: 0;
+    transform: translateY(3px) scale(0.96);
+  }
+  13%,
+  23% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  29%,
+  100% {
+    opacity: 0;
+    transform: translateY(-2px) scale(0.98);
+  }
+}
+
+@media (max-width: 1180px) {
+  .labHeader {
+    padding-inline: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .labHeader {
+    display: block;
+    padding: 11px 13px 0;
+  }
+
+  .labBrand {
+    font-size: 0.56rem;
+    letter-spacing: 0.12rem;
+  }
+
+  .labHeader h3 {
+    font-size: 1rem;
+  }
+
+  .labActions {
+    margin-top: 0.35rem;
+  }
+
+  .simulationStatus {
+    padding: 0.3rem 0.48rem;
+    font-size: 0.48rem;
+  }
+
+  .scene {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lab *,
+  .lab *::before,
+  .lab *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

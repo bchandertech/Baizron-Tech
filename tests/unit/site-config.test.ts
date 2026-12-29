@@ -6,11 +6,13 @@ import {
 } from "@/config/site";
 
 describe("site configuration", () => {
-  it("keeps pending values unpublished", () => {
-    for (const setting of Object.values(siteConfig)) {
-      expect(setting.status).toBe("pending");
-      expect(setting.value).toBeNull();
-    }
+  it("keeps owner-approved values confirmed", () => {
+    expect(siteConfig.phone.status).toBe("confirmed");
+    expect(siteConfig.heroContentApproval.status).toBe("confirmed");
+    expect(siteConfig.demoList).toEqual({
+      value: [],
+      status: "confirmed",
+    });
   });
 
   it("lists pending and confirmed-but-empty values for the production guard", () => {
@@ -21,6 +23,8 @@ describe("site configuration", () => {
     } satisfies Readonly<Record<string, SiteValue<unknown>>>;
 
     expect(getPendingSiteValues(configuration)).toEqual(["pending", "empty"]);
-    expect(getPendingSiteValues()).toEqual(Object.keys(siteConfig));
+    expect(getPendingSiteValues()).toEqual(
+      siteConfig.email.status === "pending" ? ["email"] : [],
+    );
   });
 });

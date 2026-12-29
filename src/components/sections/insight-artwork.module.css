@@ -1,0 +1,102 @@
+.artwork {
+  --art-background: var(--color-ivory);
+  --art-surface: var(--color-surface);
+  --art-grid: var(--color-outline);
+  --art-primary: var(--color-navy);
+  --art-muted: var(--color-on-surface-muted);
+  --art-accent: var(--color-gold);
+  --art-accent-surface: var(--color-gold-soft);
+
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.artwork[data-visual="automation"] {
+  --art-background: var(--color-navy);
+  --art-surface: var(--color-navy-surface);
+  --art-grid: var(--color-navy-border);
+  --art-primary: var(--color-gold);
+  --art-muted: var(--color-on-navy-muted);
+  --art-accent-surface: var(--color-navy);
+}
+
+.artwork[data-visual="web"] {
+  --art-background: var(--color-surface);
+  --art-surface: var(--color-ivory);
+}
+
+.artwork[data-visual="seo"] {
+  --art-background: var(--color-navy-surface);
+  --art-surface: var(--color-navy);
+  --art-grid: var(--color-navy-border);
+  --art-primary: var(--color-on-navy);
+  --art-muted: var(--color-on-navy-muted);
+  --art-accent-surface: var(--color-navy);
+}
+
+.artwork[data-visual="geo"] {
+  --art-background: var(--color-gold-soft);
+  --art-surface: var(--color-ivory);
+  --art-grid: var(--color-outline-strong);
+  --art-accent-surface: var(--color-surface);
+}
+
+.artwork[data-visual="design"] {
+  --art-background: var(--color-surface-muted);
+  --art-surface: var(--color-surface);
+  --art-accent-surface: var(--color-ivory);
+}
+
+.canvas {
+  fill: var(--art-background);
+}
+
+.primaryPath,
+.secondaryPath,
+.faintPath,
+.border {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.primaryPath {
+  stroke: var(--art-primary);
+  stroke-width: 2;
+}
+
+.secondaryPath {
+  stroke: var(--art-muted);
+  stroke-width: 1.5;
+}
+
+.faintPath {
+  stroke: var(--art-grid);
+  stroke-width: 1.5;
+}
+
+.border {
+  stroke: var(--art-grid);
+  stroke-width: 1.5;
+}
+
+.nodeGold {
+  fill: var(--color-gold);
+}
+
+.nodeLight {
+  fill: var(--art-muted);
+}
+
+.module,
+.moduleAccent {
+  fill: var(--art-surface);
+  stroke: var(--art-grid);
+  stroke-width: 1.5;
+}
+
+.moduleAccent {
+  fill: var(--art-accent-surface);
+  stroke: var(--art-accent);
+}

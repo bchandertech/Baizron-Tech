@@ -13,6 +13,7 @@ export default createJestConfig({
       statements: 80,
     },
   },
+  modulePathIgnorePatterns: ["<rootDir>/.next/standalone/"],
   testEnvironment: "jsdom",
   testMatch: [
     "<rootDir>/tests/unit/**/*.test.ts",

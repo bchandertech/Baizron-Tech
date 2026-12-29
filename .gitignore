@@ -18,6 +18,8 @@
 # next.js
 /.next/
 /out/
+/.open-next/
+/.wrangler/
 
 # production
 /build
@@ -34,6 +36,7 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
 .dev.vars*
 
 # vercel
@@ -42,3 +45,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+/docs/legal/termsfeed-reference.html
+/docs/PRD_V1.md
+/docs/PRD_V2.md
+/docs/enquiry-backend.md
+/docs/sprint-tracker.md
+/design-reference/
+/public/stitch_screen_modification/
