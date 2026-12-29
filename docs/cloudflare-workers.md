@@ -55,6 +55,13 @@ configuration checks and creates the standalone Next.js output required by
 OpenNext, then adapts that build for Workers. It will remain blocked until the
 existing production prerequisites are genuinely configured.
 
+After OpenNext creates the Worker bundle, the build disables Next.js response
+cache batcher joins across requests. A cancelled request can otherwise leave an
+isolate-wide pending render promise that causes later requests for that route
+to fail. Concurrent cache misses may render more than once; stale responses
+remain available during background revalidation. The patch fails the build if
+the expected Next.js bundle shape is no longer present.
+
 `npm run cloudflare:preview` keeps the project's existing noindex preview build
 behavior, creates the standalone output, and runs it locally in the Workers
 runtime. The build mode is embedded in the Next.js server bundle so its

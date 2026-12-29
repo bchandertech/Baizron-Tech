@@ -6,8 +6,8 @@
     "dev": "next dev",
     "build": "node scripts/next-command.mjs build",
     "build:production": "node scripts/next-command.mjs build:production",
-    "cloudflare:build": "node scripts/next-command.mjs build:cloudflare && opennextjs-cloudflare build --skipNextBuild",
-    "cloudflare:preview": "node scripts/next-command.mjs build:cloudflare:preview && opennextjs-cloudflare build --skipNextBuild && opennextjs-cloudflare preview",
+    "cloudflare:build": "node scripts/next-command.mjs build:cloudflare && opennextjs-cloudflare build --skipNextBuild && node scripts/patch-cloudflare-response-cache.mjs",
+    "cloudflare:preview": "node scripts/next-command.mjs build:cloudflare:preview && opennextjs-cloudflare build --skipNextBuild && node scripts/patch-cloudflare-response-cache.mjs && opennextjs-cloudflare preview",
     "start": "node scripts/next-command.mjs start",
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit --pretty false",
@@ -32,6 +32,7 @@
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
     "@jest/globals": "30.5.2",
+    "@opennextjs/aws": "4.3.1",
     "@opennextjs/cloudflare": "^1.21.2",
     "@playwright/test": "1.66.1",
     "@tailwindcss/turbopack": "4.3.3",
