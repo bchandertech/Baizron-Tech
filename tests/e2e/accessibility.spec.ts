@@ -33,8 +33,8 @@ test("home navigation uses the root path and returns to the top", async ({
   await expect(homeLink).toHaveAttribute("href", "/");
   await homeLink.click();
 
-  await expect
-    .poll(() => page.evaluate(() => window.scrollY), { timeout: 10000 })
-    .toBe(0);
+  await page.waitForFunction(() => window.scrollY === 0, undefined, {
+    timeout: 10000,
+  });
   await expect(page).toHaveURL((url) => url.pathname === "/" && !url.hash);
 });
