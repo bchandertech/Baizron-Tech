@@ -57,7 +57,7 @@ const collectiveExpertise = [
   {
     icon: Code2,
     title: "Software Engineering",
-    experience: "10+ Years",
+    experience: "Professional Expertise",
     description:
       "Modern software development, scalable applications and intelligent technology integration.",
   },
@@ -307,7 +307,7 @@ export function AboutPage() {
                   business needs.
                 </p>
               </div>
-              <Link href="/#ecosystem">
+              <Link href="/services">
                 Explore Our Services <ArrowRight aria-hidden="true" size={16} />
               </Link>
             </div>

@@ -5,25 +5,25 @@ import { defaultSocialImage } from "@/config/social-metadata";
 export const dynamic = "force-static";
 
 export const metadata: Metadata = {
-  title: "AI Engineering & Automation | Baizron Technology",
+  title: "AI-Powered Technology & Digital Solutions | Baizron Technology",
   description:
-    "Baizron Technology provides AI engineering, business automation, web and software development, SEO, digital marketing and design services for businesses in India and worldwide.",
+    "Baizron Technology provides AI automation, web and app development, SEO, digital marketing, UI/UX design and branding for modern businesses.",
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "AI Engineering & Automation | Baizron Technology",
+    title: "AI-Powered Technology & Digital Solutions | Baizron Technology",
     description:
-      "Baizron Technology provides AI engineering, business automation, web and software development, SEO, digital marketing and design services for businesses in India and worldwide.",
+      "Baizron Technology provides AI automation, web and app development, SEO, digital marketing, UI/UX design and branding for modern businesses.",
     type: "website",
     url: "/",
     images: [defaultSocialImage],
   },
   twitter: {
     card: "summary_large_image",
-    title: "AI Engineering & Automation | Baizron Technology",
+    title: "AI-Powered Technology & Digital Solutions | Baizron Technology",
     description:
-      "Baizron Technology provides AI engineering, business automation, web and software development, SEO, digital marketing and design services for businesses in India and worldwide.",
+      "Baizron Technology provides AI automation, web and app development, SEO, digital marketing, UI/UX design and branding for modern businesses.",
     images: [defaultSocialImage.url],
   },
 };
@@ -65,6 +65,18 @@ export default function Home() {
     [
       "Who owns the developed software and project assets?",
       "Ownership and licensing are defined in the project agreement before development begins.",
+    ],
+    [
+      "What web and app development services are available?",
+      "Services can include responsive websites, custom web applications, e-commerce development, API integrations and ongoing website maintenance.",
+    ],
+    [
+      "How can SEO and digital marketing support a business?",
+      "Technical SEO, useful content, local search and digital marketing can improve discovery, relevance and conversion paths. Results depend on competition and other external factors.",
+    ],
+    [
+      "Can you help with UI/UX design and branding?",
+      "Services can include user journeys, wireframes, interface design, logo design, brand identity and consistent digital creative assets.",
     ],
   ];
   const faqSchema = {

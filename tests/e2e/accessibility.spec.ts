@@ -6,7 +6,7 @@ test("the app shell renders", async ({ page }) => {
 
   expect(response?.ok()).toBe(true);
   await expect(page).toHaveTitle(
-    "AI Engineering & Automation | Baizron Technology",
+    "AI-Powered Technology & Digital Solutions | Baizron Technology",
   );
   await expect(page.locator("main")).toBeAttached();
   await expect(page.locator("main")).toHaveAttribute("id", "main-content");

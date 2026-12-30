@@ -49,6 +49,7 @@ const topicShortcuts = [
   { label: "GEO", query: "GEO" },
   { label: "Software Engineering", query: "software engineering" },
   { label: "Digital Growth", query: "digital growth" },
+  { label: "Brand Design", query: "brand design" },
 ] as const;
 
 function EditorialIntelligence() {
@@ -427,13 +428,15 @@ export default function InsightsPage({
                 </p>
               )}
               <h1>
-                Explore Ideas.
+                Technology Insights for
                 <br />
-                Discover <span>What&apos;s Next.</span>
+                {" "}
+                <span>AI, Development, Search &amp; Design</span>
               </h1>
               <p className={styles.heroDescription}>
-                Perspectives on artificial intelligence, software engineering,
-                digital growth and the future of technology.
+                Understand AI automation, web and app development, search,
+                digital marketing and brand design through practical
+                perspectives.
               </p>
               <form
                 aria-label="Search technology insights"
@@ -549,8 +552,8 @@ export default function InsightsPage({
               <p className={styles.eyebrow}>EXPLORE OUR KNOWLEDGE HUB</p>
               <h2 id="latest-heading">Latest Insights.</h2>
               <p className={styles.latestDescription}>
-                Practical perspectives, emerging technologies and ideas for a
-                changing digital world.
+                Use these insights to understand a technology decision,
+                compare approaches and identify a practical next step.
               </p>
             </div>
             <p aria-live="polite" className={styles.resultCount}>

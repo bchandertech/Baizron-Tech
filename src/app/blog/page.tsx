@@ -22,16 +22,16 @@ const isIndexable =
   isIndexableDeployment() && getPublishedInsights().length > 0;
 
 export const metadata: Metadata = {
-  title: "Insights | Baizron Technology",
+  title: "Technology Insights | AI, Web, SEO & Design | Baizron",
   description:
-    "Perspectives on artificial intelligence, software engineering, digital growth and the future of technology from Baizron Technology.",
+    "Explore practical insights on AI automation, web and app development, SEO, digital marketing, UI/UX design and branding.",
   alternates: {
     canonical: "/blog",
   },
   openGraph: {
-    title: "Baizron Insights | Ideas for What's Next",
+    title: "Technology Insights | AI, Web, SEO & Design | Baizron",
     description:
-      "Explore perspectives on AI, software engineering, search intelligence and digital growth.",
+      "Explore practical insights on AI automation, web and app development, SEO, digital marketing, UI/UX design and branding.",
     type: "website",
     siteName: siteIdentity.name,
     url: "/blog",
@@ -43,9 +43,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Baizron Insights | Ideas for What's Next",
+    title: "Technology Insights | AI, Web, SEO & Design | Baizron",
     description:
-      "Explore perspectives on AI, software engineering, search intelligence and digital growth.",
+      "Explore practical insights on AI automation, web and app development, SEO, digital marketing, UI/UX design and branding.",
     images: [defaultSocialImage.url],
   },
 };

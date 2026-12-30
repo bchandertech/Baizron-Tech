@@ -123,7 +123,7 @@ export default async function InsightArticlePage({
         "@context": "https://schema.org",
         "@graph": [
           {
-            "@type": "Article",
+            "@type": "BlogPosting",
             "@id": `${articleUrl}#article`,
             headline: article.title,
             description: article.excerpt,
@@ -244,6 +244,63 @@ export default async function InsightArticlePage({
                   ))}
                 </section>
               ))}
+              {article.keyTakeaways && (
+                <section>
+                  <h2>Key takeaways</h2>
+                  <ul>
+                    {article.keyTakeaways.map((takeaway) => (
+                      <li key={takeaway}>{takeaway}</li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+              {article.faqs && (
+                <section>
+                  <h2>Frequently asked questions</h2>
+                  {article.faqs.map((faq) => (
+                    <div key={faq.question}>
+                      <h3>{faq.question}</h3>
+                      <p>{faq.answer}</p>
+                    </div>
+                  ))}
+                </section>
+              )}
+              {article.sources && (
+                <section>
+                  <h2>Sources and further reading</h2>
+                  <ul>
+                    {article.sources.map((source) => (
+                      <li key={source.url}>
+                        <a href={source.url} rel="noopener noreferrer" target="_blank">
+                          {source.title}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+              {(article.relatedServiceLinks || article.relatedArticleLinks) && (
+                <section>
+                  <h2>Related services and articles</h2>
+                  <ul>
+                    {article.relatedServiceLinks?.map((link) => (
+                      <li key={link.href}><Link href={link.href}>{link.title}</Link></li>
+                    ))}
+                    {article.relatedArticleLinks?.map((link) => (
+                      <li key={link.href}><Link href={link.href}>{link.title}</Link></li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+              {article.cta && (
+                <aside className={styles.authorNote}>
+                  <div>
+                    <p>{article.cta.heading}</p>
+                    <span>{article.cta.text}</span>
+                    <Link href={article.cta.href}>{article.cta.label}</Link>
+                  </div>
+                </aside>
+              )}
               <aside className={styles.authorNote}>
                 <span className={styles.authorMark} aria-hidden="true">
                   B

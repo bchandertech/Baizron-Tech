@@ -57,7 +57,7 @@ const faqs = [
   ],
   [
     "Do you work with international clients?",
-    "Yes. We support remote collaboration with businesses in India and worldwide.",
+    "Yes. We support remote collaboration for international projects.",
   ],
   [
     "Can you work with my existing website or software?",
@@ -126,9 +126,9 @@ export function ContactPage() {
                 Great Ideas Start With a <span>Conversation.</span>
               </h1>
               <p>
-                From AI automation and software development to digital growth,
-                let&apos;s turn your business ambitions into meaningful
-                solutions.
+                From AI automation and web or app development to search,
+                digital marketing, UI/UX design and branding, let&apos;s turn
+                your business ambitions into practical solutions.
               </p>
               <ul className={styles.communicationPoints}>
                 <li>
@@ -155,7 +155,7 @@ export function ContactPage() {
               </ul>
               <p className={styles.availability}>
                 <span aria-hidden="true" />
-                Serving businesses worldwide.
+                Serving businesses in Delhi NCR and worldwide.
               </p>
             </div>
             <ContactEnquiryForm />

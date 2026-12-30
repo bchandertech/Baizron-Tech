@@ -6,16 +6,16 @@ import { defaultSocialImage } from "@/config/social-metadata";
 export const dynamic = "force-static";
 
 export const metadata: Metadata = {
-  title: "Contact Baizron Technology | Let's Discuss Your Project",
+  title: "Contact Baizron Technology | Discuss Your Project",
   description:
-    "Connect with Baizron Technology to discuss AI automation, software development, SEO, digital marketing and design solutions for your business.",
+    "Discuss AI automation, web and app development, SEO, digital marketing, UI/UX design and branding with Baizron Technology.",
   alternates: {
     canonical: "/contact",
   },
   openGraph: {
-    title: "Contact Baizron Technology | Let's Discuss Your Project",
+    title: "Contact Baizron Technology | Discuss Your Project",
     description:
-      "Discuss AI automation, software development, SEO, digital marketing and design solutions with our team.",
+      "Discuss AI automation, web and app development, SEO, digital marketing, UI/UX design and branding with our team.",
     type: "website",
     siteName: siteIdentity.name,
     url: "/contact",
@@ -23,9 +23,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Contact Baizron Technology | Let's Discuss Your Project",
+    title: "Contact Baizron Technology | Discuss Your Project",
     description:
-      "Discuss AI automation, software development, SEO, digital marketing and design solutions with our team.",
+      "Discuss AI automation, web and app development, SEO, digital marketing, UI/UX design and branding with our team.",
     images: [defaultSocialImage.url],
   },
 };
@@ -77,7 +77,7 @@ export default function Contact() {
     ],
     [
       "Do you work with international clients?",
-      "Yes. We support remote collaboration with businesses in India and worldwide.",
+      "Yes. We support remote collaboration for international projects.",
     ],
     [
       "Can you work with my existing website or software?",

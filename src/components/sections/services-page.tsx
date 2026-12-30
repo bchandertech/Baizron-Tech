@@ -30,6 +30,7 @@ type ServiceCard = {
   capabilities: string[];
   benefit: string;
   pilot?: boolean;
+  detailHref?: string;
 };
 
 const aiCards: ServiceCard[] = [
@@ -45,6 +46,7 @@ const aiCards: ServiceCard[] = [
       "Secure system connections",
     ],
     benefit: "Connected, practical AI capabilities",
+    detailHref: "/services/ai-integration",
   },
   {
     icon: Bot,
@@ -71,6 +73,7 @@ const aiCards: ServiceCard[] = [
       "Human review checkpoints",
     ],
     benefit: "More efficient everyday operations",
+    detailHref: "/services/ai-business-automation",
   },
   {
     icon: Bot,
@@ -129,6 +132,7 @@ const webCards: ServiceCard[] = [
       "Performance and accessibility",
     ],
     benefit: "A credible digital foundation",
+    detailHref: "/services/custom-website-development",
   },
   {
     icon: Code2,
@@ -142,6 +146,7 @@ const webCards: ServiceCard[] = [
       "Scalable architecture",
     ],
     benefit: "Purpose-built tools for your team",
+    detailHref: "/services/web-application-development",
   },
   {
     icon: ShoppingCart,
@@ -174,6 +179,7 @@ const seoCards: ServiceCard[] = [
       "Search reporting",
     ],
     benefit: "Better search readiness",
+    detailHref: "/services/seo-services",
   },
   {
     icon: Search,
@@ -200,6 +206,7 @@ const seoCards: ServiceCard[] = [
       "Conversion optimization",
     ],
     benefit: "A more consistent acquisition approach",
+    detailHref: "/services/digital-marketing",
   },
 ];
 
@@ -344,6 +351,7 @@ const designCards: ServiceCard[] = [
       "Usability improvements",
     ],
     benefit: "Clearer digital experiences",
+    detailHref: "/services/ui-ux-design",
   },
   {
     icon: Palette,
@@ -357,6 +365,7 @@ const designCards: ServiceCard[] = [
       "Digital creative systems",
     ],
     benefit: "A consistent brand presence",
+    detailHref: "/services/graphic-design-branding",
   },
 ];
 
@@ -364,7 +373,15 @@ function ServiceGrid({ cards }: { cards: ServiceCard[] }) {
   return (
     <div className={styles.cardGrid}>
       {cards.map(
-        ({ icon: Icon, title, description, capabilities, benefit, pilot }) => (
+        ({
+          icon: Icon,
+          title,
+          description,
+          capabilities,
+          benefit,
+          pilot,
+          detailHref,
+        }) => (
           <article className={`siteCard ${styles.serviceCard}`} key={title}>
             <div className={styles.cardTop}>
               <span className={styles.cardIcon}>
@@ -387,6 +404,12 @@ function ServiceGrid({ cards }: { cards: ServiceCard[] }) {
               <span>Business benefit</span>
               <strong>{benefit}</strong>
             </div>
+            {detailHref && (
+              <Link href={detailHref}>
+                View service details{" "}
+                <ArrowRight aria-hidden="true" size={15} />
+              </Link>
+            )}
             <Link href="/contact">
               Discuss this service <ArrowRight aria-hidden="true" size={15} />
             </Link>
@@ -460,8 +483,11 @@ export function ServicesPage() {
             <SectionHeading
               eyebrow="Services introduction"
               title="Technology shaped around your requirements."
-              copy="Baizron Technology works with businesses across India and internationally to scope AI, software, search and design services around real operational needs."
+              copy="Baizron Technology works with businesses across Delhi NCR and internationally to scope AI, software, search and design services around real operational needs."
             />
+            <Link className={styles.secondaryButton} href="/about">
+              Learn about our approach
+            </Link>
           </div>
         </section>
 
@@ -470,7 +496,7 @@ export function ServicesPage() {
             <SectionHeading
               eyebrow="Our core services · 01"
               title="AI & Intelligent Automation"
-              copy="Connect existing systems, make business knowledge easier to use and automate repetitive workflows with AI capabilities shaped around operational needs and human oversight. Approved workflows can turn enquiries, documents or requests into responses, reports or notifications, with human review where needed."
+              copy="Connect existing systems, make business knowledge easier to use and automate repetitive workflows with AI capabilities shaped around operational needs and human oversight. A scoped workflow can route enquiries, organize documents or prepare reports for review before action."
             />
             <ServiceGrid cards={aiCards} />
           </div>
@@ -498,6 +524,9 @@ export function ServicesPage() {
               copy="Improve technical SEO, local search and content readiness for traditional search and AI-powered experiences—including AEO and GEO—without unsupported ranking or performance commitments."
             />
             <ServiceGrid cards={seoCards} />
+            <Link className={styles.secondaryButton} href="/blog">
+              Explore technology insights
+            </Link>
             <ul
               className={styles.searchPlatforms}
               aria-label="Search platforms"
