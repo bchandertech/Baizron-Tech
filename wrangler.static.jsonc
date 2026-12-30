@@ -11,8 +11,8 @@
       "enabled": true,
       "head_sampling_rate": 1,
       "invocation_logs": true,
-      "persist": true
-    }
+      "persist": true,
+    },
   },
   "routes": [{ "pattern": "baizron.com", "custom_domain": true }],
   "assets": {
