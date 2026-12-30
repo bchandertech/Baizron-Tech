@@ -2,6 +2,90 @@ export type FlowQuality = "desktop" | "tablet" | "mobile";
 
 type Point = { x: number; y: number };
 
+type MobileFlowGradients = {
+  width: number;
+  height: number;
+  atmosphere: CanvasGradient;
+  terrain: CanvasGradient;
+  streams: readonly CanvasGradient[];
+  readability: CanvasGradient;
+};
+
+const mobileGradients = new WeakMap<
+  CanvasRenderingContext2D,
+  MobileFlowGradients
+>();
+const terrainHeights = new WeakMap<
+  CanvasRenderingContext2D,
+  {
+    width: number;
+    height: number;
+    columns: number;
+    rows: number;
+    values: Float64Array;
+  }
+>();
+
+function getMobileFlowGradients(
+  context: CanvasRenderingContext2D,
+  width: number,
+  height: number,
+): MobileFlowGradients {
+  const cached = mobileGradients.get(context);
+  if (cached?.width === width && cached.height === height) return cached;
+
+  const atmosphere = context.createRadialGradient(
+    width * 0.68,
+    height * 0.42,
+    0,
+    width * 0.68,
+    height * 0.42,
+    Math.max(width * 0.34, height * 0.55),
+  );
+  atmosphere.addColorStop(0, "rgba(63, 94, 139, 0.18)");
+  atmosphere.addColorStop(0.44, "rgba(29, 54, 91, 0.11)");
+  atmosphere.addColorStop(1, "rgba(11, 23, 43, 0)");
+
+  const terrain = context.createLinearGradient(0, height * 0.58, 0, height);
+  terrain.addColorStop(0, "rgba(47, 78, 117, 0.02)");
+  terrain.addColorStop(0.48, "rgba(45, 75, 112, 0.09)");
+  terrain.addColorStop(1, "rgba(19, 40, 69, 0.22)");
+
+  const streams = Array.from({ length: 5 }, (_, index) => {
+    const lane = index - 2;
+    const laneOffset = lane * height * 0.018;
+    const gradient = context.createLinearGradient(
+      width * 0.22,
+      height * 0.62 + laneOffset,
+      width * 1.06,
+      height * 0.48 + laneOffset * 0.72,
+    );
+    gradient.addColorStop(0, "rgba(212, 175, 55, 0.015)");
+    gradient.addColorStop(0.24, "rgba(212, 175, 55, 0.18)");
+    gradient.addColorStop(0.58, "rgba(143, 176, 214, 0.13)");
+    gradient.addColorStop(0.82, "rgba(245, 213, 129, 0.16)");
+    gradient.addColorStop(1, "rgba(212, 175, 55, 0.018)");
+    return gradient;
+  });
+
+  const readability = context.createLinearGradient(0, 0, width * 0.7, 0);
+  readability.addColorStop(0, "rgba(11, 23, 43, 0.44)");
+  readability.addColorStop(0.48, "rgba(11, 23, 43, 0.16)");
+  readability.addColorStop(0.82, "rgba(11, 23, 43, 0.04)");
+  readability.addColorStop(1, "rgba(11, 23, 43, 0)");
+
+  const gradients = {
+    width,
+    height,
+    atmosphere,
+    terrain,
+    streams,
+    readability,
+  };
+  mobileGradients.set(context, gradients);
+  return gradients;
+}
+
 function cubicPoint(
   start: Point,
   control1: Point,
@@ -34,22 +118,20 @@ function drawAtmosphere(
   time: number,
   parallaxX: number,
   parallaxY: number,
+  cachedGradient?: CanvasGradient,
 ) {
   const centerX = width * 0.68 + parallaxX * 0.28;
   const centerY = height * 0.42 + parallaxY * 0.22;
   const radius = Math.max(width * 0.34, height * 0.55);
-  const atmosphere = context.createRadialGradient(
-    centerX,
-    centerY,
-    0,
-    centerX,
-    centerY,
-    radius,
-  );
+  const atmosphere =
+    cachedGradient ??
+    context.createRadialGradient(centerX, centerY, 0, centerX, centerY, radius);
 
-  atmosphere.addColorStop(0, "rgba(63, 94, 139, 0.18)");
-  atmosphere.addColorStop(0.44, "rgba(29, 54, 91, 0.11)");
-  atmosphere.addColorStop(1, "rgba(11, 23, 43, 0)");
+  if (!cachedGradient) {
+    atmosphere.addColorStop(0, "rgba(63, 94, 139, 0.18)");
+    atmosphere.addColorStop(0.44, "rgba(29, 54, 91, 0.11)");
+    atmosphere.addColorStop(1, "rgba(11, 23, 43, 0)");
+  }
   context.fillStyle = atmosphere;
   context.fillRect(0, 0, width, height);
 
@@ -180,25 +262,57 @@ function drawTerrain(
   parallaxX: number,
   parallaxY: number,
   quality: FlowQuality,
+  cachedGradient?: CanvasGradient,
 ) {
   const terrainLeft = width * 0.24;
   const terrainRight = width * 1.03;
   const columnCount =
-    quality === "desktop" ? 30 : quality === "tablet" ? 22 : 14;
-  const rowCount = quality === "desktop" ? 18 : quality === "tablet" ? 14 : 10;
+    quality === "desktop" ? 30 : quality === "tablet" ? 22 : 10;
+  const rowCount = quality === "desktop" ? 18 : quality === "tablet" ? 14 : 8;
+  let heightCache = terrainHeights.get(context);
+  if (
+    !heightCache ||
+    heightCache.width !== width ||
+    heightCache.height !== height ||
+    heightCache.columns !== columnCount ||
+    heightCache.rows !== rowCount
+  ) {
+    heightCache = {
+      width,
+      height,
+      columns: columnCount,
+      rows: rowCount,
+      values: new Float64Array((columnCount + 1) * (rowCount + 1)),
+    };
+    terrainHeights.set(context, heightCache);
+  }
+
+  for (let row = 0; row <= rowCount; row += 1) {
+    const depth = row / rowCount;
+    for (let column = 0; column <= columnCount; column += 1) {
+      const normalizedX = column / columnCount;
+      heightCache.values[row * (columnCount + 1) + column] = terrainHeight(
+        normalizedX,
+        depth,
+        width,
+        height,
+        time,
+      );
+    }
+  }
+  const heightAt = (row: number, column: number) =>
+    heightCache.values[row * (columnCount + 1) + column];
 
   context.save();
   context.translate(parallaxX * 0.32, parallaxY * 0.18);
 
-  const terrainShade = context.createLinearGradient(
-    0,
-    height * 0.58,
-    0,
-    height,
-  );
-  terrainShade.addColorStop(0, "rgba(47, 78, 117, 0.02)");
-  terrainShade.addColorStop(0.48, "rgba(45, 75, 112, 0.09)");
-  terrainShade.addColorStop(1, "rgba(19, 40, 69, 0.22)");
+  const terrainShade =
+    cachedGradient ?? context.createLinearGradient(0, height * 0.58, 0, height);
+  if (!cachedGradient) {
+    terrainShade.addColorStop(0, "rgba(47, 78, 117, 0.02)");
+    terrainShade.addColorStop(0.48, "rgba(45, 75, 112, 0.09)");
+    terrainShade.addColorStop(1, "rgba(19, 40, 69, 0.22)");
+  }
   context.fillStyle = terrainShade;
   context.beginPath();
   context.moveTo(terrainLeft, terrainHeight(0, 0.2, width, height, time));
@@ -206,7 +320,7 @@ function drawTerrain(
   for (let column = 0; column <= columnCount; column += 1) {
     const normalizedX = column / columnCount;
     const x = terrainLeft + (terrainRight - terrainLeft) * normalizedX;
-    const y = terrainHeight(normalizedX, 1, width, height, time);
+    const y = heightAt(rowCount, column);
     context.lineTo(x, y);
   }
   context.lineTo(width * 1.08, height);
@@ -223,7 +337,7 @@ function drawTerrain(
         terrainLeft +
         (terrainRight - terrainLeft) * normalizedX +
         Math.sin(depth * 2.8 + time * 0.08) * normalizedX * 2;
-      const y = terrainHeight(normalizedX, depth, width, height, time);
+      const y = heightAt(row, column);
 
       if (column === 0) {
         context.moveTo(x, y);
@@ -241,9 +355,8 @@ function drawTerrain(
     const normalizedX = column / columnCount;
     context.beginPath();
     for (let row = 0; row <= rowCount; row += 1) {
-      const depth = row / rowCount;
       const x = terrainLeft + (terrainRight - terrainLeft) * normalizedX;
-      const y = terrainHeight(normalizedX, depth, width, height, time);
+      const y = heightAt(row, column);
       if (row === 0) {
         context.moveTo(x, y);
       } else {
@@ -269,6 +382,7 @@ function drawDataStreams(
   parallaxX: number,
   parallaxY: number,
   quality: FlowQuality,
+  cachedGradients?: readonly CanvasGradient[],
 ) {
   const compact = quality === "mobile";
   const streamCount = quality === "desktop" ? 9 : quality === "tablet" ? 7 : 5;
@@ -317,17 +431,16 @@ function drawDataStreams(
       end.y,
     );
 
-    const streamGradient = context.createLinearGradient(
-      start.x,
-      start.y,
-      end.x,
-      end.y,
-    );
-    streamGradient.addColorStop(0, "rgba(212, 175, 55, 0.015)");
-    streamGradient.addColorStop(0.24, "rgba(212, 175, 55, 0.18)");
-    streamGradient.addColorStop(0.58, "rgba(143, 176, 214, 0.13)");
-    streamGradient.addColorStop(0.82, "rgba(245, 213, 129, 0.16)");
-    streamGradient.addColorStop(1, "rgba(212, 175, 55, 0.018)");
+    const streamGradient =
+      cachedGradients?.[index] ??
+      context.createLinearGradient(start.x, start.y, end.x, end.y);
+    if (!cachedGradients) {
+      streamGradient.addColorStop(0, "rgba(212, 175, 55, 0.015)");
+      streamGradient.addColorStop(0.24, "rgba(212, 175, 55, 0.18)");
+      streamGradient.addColorStop(0.58, "rgba(143, 176, 214, 0.13)");
+      streamGradient.addColorStop(0.82, "rgba(245, 213, 129, 0.16)");
+      streamGradient.addColorStop(1, "rgba(212, 175, 55, 0.018)");
+    }
     context.strokeStyle = streamGradient;
     context.lineWidth = index % 4 === 0 ? 1 : 0.65;
     context.stroke();
@@ -366,12 +479,16 @@ function drawReadabilityLayer(
   context: CanvasRenderingContext2D,
   width: number,
   height: number,
+  cachedGradient?: CanvasGradient,
 ) {
-  const readability = context.createLinearGradient(0, 0, width * 0.7, 0);
-  readability.addColorStop(0, "rgba(11, 23, 43, 0.44)");
-  readability.addColorStop(0.48, "rgba(11, 23, 43, 0.16)");
-  readability.addColorStop(0.82, "rgba(11, 23, 43, 0.04)");
-  readability.addColorStop(1, "rgba(11, 23, 43, 0)");
+  const readability =
+    cachedGradient ?? context.createLinearGradient(0, 0, width * 0.7, 0);
+  if (!cachedGradient) {
+    readability.addColorStop(0, "rgba(11, 23, 43, 0.44)");
+    readability.addColorStop(0.48, "rgba(11, 23, 43, 0.16)");
+    readability.addColorStop(0.82, "rgba(11, 23, 43, 0.04)");
+    readability.addColorStop(1, "rgba(11, 23, 43, 0)");
+  }
   context.fillStyle = readability;
   context.fillRect(0, 0, width, height);
 }
@@ -389,8 +506,21 @@ export function drawHeroIntelligenceFlow(
     return;
   }
 
+  const gradients =
+    quality === "mobile" && parallaxX === 0 && parallaxY === 0
+      ? getMobileFlowGradients(context, width, height)
+      : undefined;
+
   context.clearRect(0, 0, width, height);
-  drawAtmosphere(context, width, height, time, parallaxX, parallaxY);
+  drawAtmosphere(
+    context,
+    width,
+    height,
+    time,
+    parallaxX,
+    parallaxY,
+    gradients?.atmosphere,
+  );
   drawCloudIntelligence(
     context,
     width,
@@ -400,7 +530,25 @@ export function drawHeroIntelligenceFlow(
     parallaxY,
     quality,
   );
-  drawDataStreams(context, width, height, time, parallaxX, parallaxY, quality);
-  drawTerrain(context, width, height, time, parallaxX, parallaxY, quality);
-  drawReadabilityLayer(context, width, height);
+  drawDataStreams(
+    context,
+    width,
+    height,
+    time,
+    parallaxX,
+    parallaxY,
+    quality,
+    gradients?.streams,
+  );
+  drawTerrain(
+    context,
+    width,
+    height,
+    time,
+    parallaxX,
+    parallaxY,
+    quality,
+    gradients?.terrain,
+  );
+  drawReadabilityLayer(context, width, height, gradients?.readability);
 }

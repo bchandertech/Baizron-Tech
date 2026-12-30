@@ -1,11 +1,11 @@
 import Image from "next/image";
-import Link from "next/link";
 import { siteIdentity } from "@/config/site";
 import styles from "./site-shell.module.css";
+import { HomeLink } from "./home-link";
 
 export function SiteBrand() {
   return (
-    <Link className={styles.brand} href="/">
+    <HomeLink className={styles.brand}>
       <Image
         alt={siteIdentity.name}
         className={styles.brandLogo}
@@ -13,6 +13,6 @@ export function SiteBrand() {
         src="/images/logo/baizron-technology-logo.svg"
         width={476}
       />
-    </Link>
+    </HomeLink>
   );
 }
