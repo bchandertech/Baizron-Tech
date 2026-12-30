@@ -78,10 +78,10 @@ export function WhatsAppWidget({
           alt=""
           className={styles.robot}
           draggable={false}
-          height={1402}
+          height={640}
           sizes="(max-width: 640px) 48px, (max-width: 1100px) 116px, 136px"
-          src="/images/whatsapp-robot.png"
-          width={1122}
+          src="/images/whatsapp-robot.webp"
+          width={512}
         />
         <span className={styles.robotEyes} />
       </div>

@@ -284,7 +284,7 @@ describe("enquiry forms", () => {
 
     fireEvent.submit(form);
     expect(await screen.findByRole("status")).toHaveTextContent(
-      "Your enquiry was accepted for delivery.",
+      "Thank You! Enquiry Submitted Successfully.",
     );
     const secondBody = JSON.parse(String(fetchMock.mock.calls[1]?.[1]?.body));
     expect(secondBody.submissionId).toBe(firstBody.submissionId);

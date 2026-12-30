@@ -47,7 +47,11 @@ function Robot({ role }: { role: AgentRole }) {
     const shoulder: Point = side === "left" ? [-30, 48] : [30, 48];
 
     return (
-      <g className={`${styles.armGroup} ${styles[`arm${side}`]}`}>
+      <g
+        className={`${styles.armGroup}${
+          side === "right" ? ` ${styles.armRight}` : ""
+        }`}
+      >
         <path
           className={styles.armTube}
           d={`M${shoulder[0]} ${shoulder[1]}L${elbow[0]} ${elbow[1]}L${wrist[0]} ${wrist[1]}`}
@@ -183,7 +187,7 @@ function Workstation({ role }: { role: AgentRole }) {
 
   return (
     <g
-      className={`${styles.workstation} ${styles[`screen${role}`]}`}
+      className={styles.workstation}
       transform={`translate(${x} ${y})`}
       aria-hidden="true"
     >
@@ -312,7 +316,9 @@ function MessageBubble({
 }) {
   return (
     <g
-      className={`${styles.messageBubble} ${styles[`message${sequence}`]}`}
+      className={`${styles.messageBubble}${
+        sequence > 1 ? ` ${styles[`message${sequence}`]}` : ""
+      }`}
       transform={`translate(${x} ${y})`}
       aria-hidden="true"
     >
@@ -490,7 +496,7 @@ export function AboutAIEngineeringLab() {
         <Workstation role="design" />
         <Workstation role="automation" />
 
-        <g className={`${styles.agentGroup} ${styles.farEngineer}`}>
+        <g className={styles.agentGroup}>
           <g transform="translate(246 206) scale(.9)">
             <Robot role="engineering" />
           </g>
