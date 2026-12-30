@@ -8,6 +8,11 @@ on:
     branches:
       - dev
       - main
+    types:
+      - opened
+      - synchronize
+      - reopened
+      - edited
   workflow_dispatch:
 
 permissions:
@@ -78,12 +83,12 @@ jobs:
     timeout-minutes: 30
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
           cache: npm
@@ -122,8 +127,106 @@ jobs:
         if: github.event_name != 'push' || github.ref != 'refs/heads/main'
         run: npm run static:worker:check
 
+      - name: Install Playwright Chromium
+        run: npm run test:e2e:install
+
+      - name: Run Playwright and accessibility tests
+        run: npm run test:e2e
+
+      - name: Scan repository for secrets
+        uses: trufflesecurity/trufflehog@3dc82c45120c916f3c5bbc5d56f4a75bbb70cb47 # v3.101.0
+        with:
+          extra_args: --results=verified,unverified,unknown
+
+      - name: Upload test reports after failure
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: test-reports
+          path: |
+            coverage/
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  production-compatibility:
+    name: Validate production compatibility
+    needs:
+      - pr-policy
+      - validate
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.base_ref == 'main' &&
+      needs.pr-policy.result == 'success' &&
+      needs.validate.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Validate production build compatibility
+        env:
+          DEPLOY_ENV: production
+          NEXT_PUBLIC_BUSINESS_EMAIL: contact@baizron.com
+          NEXT_PUBLIC_BUSINESS_EMAIL_VERIFIED: "true"
+          NEXT_PUBLIC_WHATSAPP_VERIFIED: "true"
+          RESEND_API_KEY: compatibility-not-a-secret
+          RESEND_FROM_EMAIL: compatibility@example.com
+          UPSTASH_REDIS_REST_URL: https://example.com
+          UPSTASH_REDIS_REST_TOKEN: compatibility-not-a-secret
+          ENQUIRY_RATE_LIMIT_SECRET: compatibility-only-secret-at-least-32-chars
+        run: npm run build:production
+
+      - name: Validate production static export compatibility
+        env:
+          DEPLOY_ENV: production
+          NEXT_PUBLIC_BUSINESS_EMAIL: contact@baizron.com
+          NEXT_PUBLIC_BUSINESS_EMAIL_VERIFIED: "true"
+          NEXT_PUBLIC_WHATSAPP_VERIFIED: "true"
+        run: npm run static:build:production
+
+      - name: Validate static Worker bundle compatibility
+        run: npm run static:worker:check
+
+  production-validation:
+    name: Validate production
+    needs: validate
+    if: >-
+      github.event_name == 'push' &&
+      github.ref == 'refs/heads/main' &&
+      needs.validate.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: production
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install locked dependencies
+        run: npm ci
+
       - name: Validate production build
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         env:
           DEPLOY_ENV: production
           NEXT_PUBLIC_BUSINESS_EMAIL: ${{ vars.NEXT_PUBLIC_BUSINESS_EMAIL }}
@@ -137,7 +240,6 @@ jobs:
         run: npm run build:production
 
       - name: Validate production static export
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         env:
           DEPLOY_ENV: production
           NEXT_PUBLIC_BUSINESS_EMAIL: ${{ vars.NEXT_PUBLIC_BUSINESS_EMAIL }}
@@ -146,28 +248,4 @@ jobs:
         run: npm run static:build:production
 
       - name: Validate production static Worker bundle
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: npm run static:worker:check
-
-      - name: Install Playwright Chromium
-        run: npm run test:e2e:install
-
-      - name: Run Playwright and accessibility tests
-        run: npm run test:e2e
-
-      - name: Scan repository for secrets
-        uses: trufflesecurity/trufflehog@v3.101.0
-        with:
-          extra_args: --results=verified,unverified,unknown
-
-      - name: Upload test reports after failure
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: test-reports
-          path: |
-            coverage/
-            playwright-report/
-            test-results/
-          if-no-files-found: ignore
-          retention-days: 7
