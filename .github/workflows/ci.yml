@@ -8,6 +8,7 @@ on:
     branches:
       - dev
       - main
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -28,6 +29,7 @@ jobs:
           BASE_REF: ${{ github.base_ref }}
           HEAD_REF: ${{ github.head_ref }}
           HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
           REPOSITORY: ${{ github.repository }}
         run: |
           set -eu
@@ -51,10 +53,16 @@ jobs:
           fi
 
           case "$HEAD_REF" in
-            feature/*|bugfix/*)
+            feature/*|fix/*|bugfix/*|refactor/*|docs/*|test/*|chore/*)
+              ;;
+            hotfix/*)
+              if [ "$PR_AUTHOR" != "bchandertech" ]; then
+                echo "::error::hotfix/* pull requests require an owner-approved exception created by bchandertech."
+                exit 1
+              fi
               ;;
             *)
-              echo "::error::Development pull request source must use feature/* or bugfix/*."
+              echo "::error::Development pull request source must use feature/*, fix/*, bugfix/*, refactor/*, docs/*, test/*, chore/*, or owner-approved hotfix/*."
               exit 1
               ;;
           esac
