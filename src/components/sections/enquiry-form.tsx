@@ -4,6 +4,7 @@ import { useRef, useState, type FormEvent } from "react";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { serviceCatalogue, siteConfig } from "@/config/site";
+import { EnquirySuccessCard } from "@/components/forms/enquiry-success-card";
 import {
   validateEnquiryContactFields,
   type EnquiryContactFieldErrors,
@@ -98,7 +99,7 @@ export function EnquiryForm() {
       submissionId.current = null;
       setSubmission({
         status: "success",
-        message: `Your enquiry was accepted for delivery. ${siteConfig.firstReplyTarget.value.publicMessage}`,
+        message: "",
       });
     } catch (error) {
       setSubmission({
@@ -280,7 +281,9 @@ export function EnquiryForm() {
             <ArrowRight aria-hidden="true" size={17} />
           )}
         </button>
-        {submission.message && (
+        {submission.status === "success" ? (
+          <EnquirySuccessCard />
+        ) : submission.message ? (
           <p
             aria-live="polite"
             className={styles.formStatus}
@@ -289,7 +292,7 @@ export function EnquiryForm() {
           >
             {submission.message}
           </p>
-        )}
+        ) : null}
       </form>
     </div>
   );

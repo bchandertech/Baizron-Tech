@@ -3,11 +3,8 @@
 import Link from "next/link";
 import { useRef, useState, type FormEvent } from "react";
 import { ArrowRight } from "lucide-react";
-import {
-  serviceCatalogue,
-  siteConfig,
-  type ServiceDefinition,
-} from "@/config/site";
+import { EnquirySuccessCard } from "@/components/forms/enquiry-success-card";
+import { serviceCatalogue, type ServiceDefinition } from "@/config/site";
 import {
   validateEnquiryContactFields,
   type EnquiryContactFieldErrors,
@@ -111,7 +108,7 @@ export function ContactEnquiryForm() {
       submissionId.current = null;
       setSubmission({
         status: "success",
-        message: `Your enquiry was accepted for delivery. ${siteConfig.firstReplyTarget.value.publicMessage}`,
+        message: "",
       });
     } catch (error) {
       setSubmission({
@@ -284,7 +281,9 @@ export function ContactEnquiryForm() {
         <p className={styles.privacyReassurance}>
           Your details are used only to respond to this enquiry.
         </p>
-        {submission.message && (
+        {submission.status === "success" ? (
+          <EnquirySuccessCard />
+        ) : submission.message ? (
           <p
             aria-live="polite"
             className={styles.formStatus}
@@ -293,7 +292,7 @@ export function ContactEnquiryForm() {
           >
             {submission.message}
           </p>
-        )}
+        ) : null}
       </form>
     </div>
   );
