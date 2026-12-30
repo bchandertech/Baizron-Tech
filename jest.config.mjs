@@ -16,9 +16,9 @@ export default createJestConfig({
   modulePathIgnorePatterns: ["<rootDir>/.next/standalone/"],
   testEnvironment: "jsdom",
   testMatch: [
-    "<rootDir>/tests/unit/**/*.test.ts",
-    "<rootDir>/tests/integration/**/*.test.ts",
-    "<rootDir>/tests/integration/**/*.test.tsx",
+    "**/tests/unit/**/*.test.ts",
+    "**/tests/integration/**/*.test.ts",
+    "**/tests/integration/**/*.test.tsx",
   ],
   setupFilesAfterEnv: ["<rootDir>/jest.setup.ts"],
 });
