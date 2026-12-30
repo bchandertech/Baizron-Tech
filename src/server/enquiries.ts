@@ -603,13 +603,7 @@ export async function processEnquiry(
     deployEnvironment: environment.DEPLOY_ENV ?? "production",
   };
   const identity = workerRuntime
-    ? getRateLimitClientIdentity(
-        new Request(request, {
-          headers: new Headers(request.headers),
-        }),
-        runtimeEnvironment,
-        true,
-      )
+    ? getRateLimitClientIdentity(request, runtimeEnvironment, true)
     : getRateLimitClientIdentity(request, runtimeEnvironment);
   const clientIpHash = workerRuntime
     ? workerRuntime.clientIp &&

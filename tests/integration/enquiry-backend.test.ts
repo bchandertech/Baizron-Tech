@@ -22,6 +22,7 @@ jest.mock("../../src/server/cloudflare-context", () => ({
 
 let enquiryServer: typeof import("@/server/enquiries");
 let enquirySiteConfig: typeof import("@/config/site").siteConfig;
+let enquiryHttp: typeof import("@/server/enquiry-http");
 let mockedCloudflareContext: jest.MockedFunction<CloudflareContextGetter>;
 function processEnquiry(request: Request, enquiry: EnquirySubmission) {
   return enquiryServer.processEnquiry(request, enquiry, {
@@ -145,6 +146,7 @@ beforeAll(async () => {
     const cloudflare = await import("../../src/server/cloudflare-context");
     const configuration = await import("@/config/site");
     enquiryServer = await import("@/server/enquiries");
+    enquiryHttp = await import("@/server/enquiry-http");
     enquirySiteConfig = configuration.siteConfig;
     mockedCloudflareContext = jest.mocked(cloudflare.getCloudflareContext);
   });
@@ -442,6 +444,46 @@ describe("processEnquiry", () => {
     await expect(
       processEnquiry(makeRequest("198.51.100.31"), makeEnquiry()),
     ).rejects.toBeInstanceOf(enquiryServer.EnquiryInfrastructureError);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("handles an actual consumed POST request without reconstructing its body", async () => {
+    const fetchMock = jest
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValue(new Response(null, { status: 200 }));
+    const request = new Request("https://baizron.com/api/enquiry", {
+      method: "POST",
+      headers: {
+        "cf-connecting-ip": "198.51.100.33",
+        "content-type": "application/json",
+        host: "baizron.com",
+        origin: "https://baizron.com",
+        "sec-fetch-site": "same-origin",
+      },
+      body: JSON.stringify({
+        submissionId: "5a11d6f1-8c48-4fdb-9a9e-c54a8bb59d80",
+        source: "homepage",
+        fullName: "Ada Lovelace",
+        companyName: "Analytical Engines",
+        email: "ada@example.com",
+        phone: "+1 202 555 0142",
+        serviceId: "ai-engineering",
+        requirements: "Actual handler consumption regression.",
+        consent: true,
+        websiteUrl: "",
+      }),
+    });
+
+    const response = await enquiryHttp.handleEnquiryPost(request, {
+      bindings: process.env,
+      clientIp: "198.51.100.33",
+    });
+
+    expect(response.status).toBe(200);
+    await expect(response.json()).resolves.toEqual({
+      accepted: true,
+      message: "Your enquiry was accepted for delivery.",
+    });
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
