@@ -20,3 +20,20 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 - Use English for all project content, including UI text, documentation, comments, and tests. Do not add Hindi content.
 - Respond to the user in English, even if they write in another language, unless they explicitly request a translation.
+
+## Repository Owner and Branch Policy
+
+These rules apply to all developers and AI coding assistants.
+
+- The repository owner is `bchandertech`.
+- The owner's primary working branch is `dev`.
+- All changes requested by the owner must be implemented on the existing `dev` branch.
+- Never create a new branch or worktree without the owner's explicit permission.
+- Feature branches and mandatory pull requests are intended for Prachi and other contributors.
+- The owner may push directly to `dev`; CI must run on every push.
+- Direct pushes to `main` are prohibited.
+- Contributors must create their own working branches, pass CI, create pull requests targeting `dev`, and obtain the owner's approval before merging.
+- Automatic merging is disabled.
+- Never delete branches without the owner's explicit approval.
+- Do not merge unrelated feature changes.
+- Preserve this policy in repository instructions for future tasks.
