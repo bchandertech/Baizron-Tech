@@ -34,6 +34,7 @@ export function HeroBackground() {
     let elapsed = 0;
     let lastFrameTime: number | null = null;
     let frameId = 0;
+    let frameTimeoutId = 0;
     let disposed = false;
     let quality: FlowQuality = "desktop";
     let currentPointerX = 0;
@@ -82,11 +83,25 @@ export function HeroBackground() {
       lastFrameTime = time;
       elapsed += deltaTime;
       draw(deltaTime);
+      scheduleFrame();
+    };
+
+    const scheduleFrame = () => {
+      if (quality === "mobile") {
+        frameTimeoutId = window.setTimeout(() => {
+          frameTimeoutId = 0;
+          if (canAnimate()) {
+            frameId = window.requestAnimationFrame(animate);
+          }
+        }, 100);
+        return;
+      }
+
       frameId = window.requestAnimationFrame(animate);
     };
 
     const start = () => {
-      if (!canAnimate() || frameId !== 0) {
+      if (!canAnimate() || frameId !== 0 || frameTimeoutId !== 0) {
         return;
       }
       lastFrameTime = null;
@@ -97,6 +112,10 @@ export function HeroBackground() {
       if (frameId !== 0) {
         window.cancelAnimationFrame(frameId);
         frameId = 0;
+      }
+      if (frameTimeoutId !== 0) {
+        window.clearTimeout(frameTimeoutId);
+        frameTimeoutId = 0;
       }
       lastFrameTime = null;
       draw();
@@ -171,10 +190,6 @@ export function HeroBackground() {
       const bounds = host.getBoundingClientRect();
       width = bounds.width;
       height = bounds.height;
-      pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.round(width * pixelRatio);
-      canvas.height = Math.round(height * pixelRatio);
-      context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
 
       const viewportQuality: FlowQuality =
         width >= 1181 ? "desktop" : width >= 768 ? "tablet" : "mobile";
@@ -188,6 +203,14 @@ export function HeroBackground() {
           : lowPower && viewportQuality === "tablet"
             ? "mobile"
             : viewportQuality;
+
+      pixelRatio = Math.min(
+        window.devicePixelRatio || 1,
+        quality === "mobile" ? 1 : 2,
+      );
+      canvas.width = Math.round(width * pixelRatio);
+      canvas.height = Math.round(height * pixelRatio);
+      context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
       draw();
 
       if (canAnimate()) {

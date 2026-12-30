@@ -91,6 +91,41 @@ afterEach(() => {
 });
 
 describe("site navigation and footer", () => {
+  it("uses the root path for home links while retaining FAQ section anchors", () => {
+    render(
+      <>
+        <Header />
+        <Footer />
+      </>,
+    );
+
+    const homeLinks = screen.getAllByRole("link", {
+      name: "Home",
+      hidden: true,
+    });
+    expect(homeLinks).toHaveLength(3);
+    for (const link of homeLinks) {
+      expect(link).toHaveAttribute("href", "/");
+    }
+
+    const logoLinks = screen.getAllByRole("link", {
+      name: "Baizron Technology",
+    });
+    expect(logoLinks).toHaveLength(2);
+    for (const link of logoLinks) {
+      expect(link).toHaveAttribute("href", "/");
+    }
+
+    const faqLinks = screen.getAllByRole("link", {
+      name: "FAQs",
+      hidden: true,
+    });
+    expect(faqLinks).toHaveLength(2);
+    for (const link of faqLinks) {
+      expect(link).toHaveAttribute("href", "/#faq");
+    }
+  });
+
   it("marks the active desktop destination and opens/closes the service menu", async () => {
     render(<Header activePage="services" />);
 

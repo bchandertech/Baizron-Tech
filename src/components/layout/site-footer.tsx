@@ -7,6 +7,7 @@ import {
   siteIdentity,
 } from "@/config/site";
 import styles from "./site-shell.module.css";
+import { HomeLink } from "./home-link";
 import { SiteBrand } from "./site-brand";
 
 const serviceCategories = getConfirmedValue(siteConfig.confirmedServices) ?? [];
@@ -31,7 +32,7 @@ export function Footer() {
         </div>
         <div>
           <h2>COMPANY</h2>
-          <Link href="/#top">Home</Link>
+          <HomeLink>Home</HomeLink>
           <Link href="/about">About Us</Link>
           {siteConfig.demoList.value.length > 0 && (
             <Link href="/#work">Our Work</Link>

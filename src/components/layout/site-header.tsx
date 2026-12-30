@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import styles from "./site-shell.module.css";
+import { HomeLink } from "./home-link";
 import { SiteBrand } from "./site-brand";
 import {
   HeaderScrollState,
@@ -25,13 +26,12 @@ export function Header({
       <div className={styles.headerInner}>
         <SiteBrand />
         <nav aria-label="Primary navigation" className={styles.desktopNav}>
-          <Link
+          <HomeLink
             aria-current={activePage === "home" ? "page" : undefined}
             className={activePage === "home" ? styles.activeNav : undefined}
-            href="/#top"
           >
             Home
-          </Link>
+          </HomeLink>
           <Link
             aria-current={activePage === "about" ? "page" : undefined}
             className={activePage === "about" ? styles.activeNav : undefined}
@@ -68,7 +68,7 @@ export function Header({
             </span>
           </summary>
           <nav aria-label="Mobile navigation" className={styles.mobileNav}>
-            <Link href="/#top">Home</Link>
+            <HomeLink>Home</HomeLink>
             <Link href="/about">About Us</Link>
             <MobileServicesMenu />
             {publicDemos.length > 0 && <Link href="/#work">Our Work</Link>}
