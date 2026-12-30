@@ -7,6 +7,7 @@ on:
       - main
   pull_request:
     branches:
+      - dev
       - main
 
 permissions:
@@ -17,22 +18,58 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  validate:
-    name: Validate
+  pr-policy:
+    name: Validate PR policy
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 5
     steps:
-      - name: Require dev as the source of production pull requests
-        if: github.event_name == 'pull_request'
+      - name: Validate branch naming and PR source/target
         env:
+          BASE_REF: ${{ github.base_ref }}
           HEAD_REF: ${{ github.head_ref }}
           HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          REPOSITORY: ${{ github.repository }}
         run: |
-          if [ "$HEAD_REF" != "dev" ] || [ "$HEAD_REPO" != "$GITHUB_REPOSITORY" ]; then
-            echo "::error::Production pull requests must come from this repository's dev branch."
+          set -eu
+
+          if [ "$HEAD_REPO" != "$REPOSITORY" ]; then
+            echo "::error::Pull requests must come from a branch in this repository."
             exit 1
           fi
 
+          if [ "$BASE_REF" = "main" ]; then
+            if [ "$HEAD_REF" != "dev" ]; then
+              echo "::error::Production pull requests must come from this repository's dev branch."
+              exit 1
+            fi
+            exit 0
+          fi
+
+          if [ "$BASE_REF" != "dev" ]; then
+            echo "::error::Pull requests must target dev or main."
+            exit 1
+          fi
+
+          case "$HEAD_REF" in
+            feature/*|bugfix/*)
+              ;;
+            *)
+              echo "::error::Development pull request source must use feature/* or bugfix/*."
+              exit 1
+              ;;
+          esac
+
+  validate:
+    name: Validate
+    needs: pr-policy
+    if: >-
+      always() &&
+      (github.event_name != 'pull_request' ||
+       needs.pr-policy.result == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
       - name: Check out repository
         uses: actions/checkout@v4
         with:
