@@ -4,6 +4,16 @@
   "main": "workers/enquiry.ts",
   "compatibility_date": "2026-12-06",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "invocation_logs": true,
+      "persist": true
+    }
+  },
   "routes": [{ "pattern": "baizron.com", "custom_domain": true }],
   "assets": {
     "directory": "out",

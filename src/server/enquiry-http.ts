@@ -51,6 +51,26 @@ function isSameOriginRequest(request: Request): boolean {
   }
 }
 
+function logUnexpectedEnquiryError(error: unknown): void {
+  if (!(error instanceof Error)) {
+    console.error("Unexpected enquiry processing error.", {
+      name: "UnknownError",
+      message: null,
+    });
+    return;
+  }
+
+  const message =
+    error.name === "TypeError" &&
+    error.message === "Cannot reconstruct a Request with a used body."
+      ? error.message
+      : "[redacted]";
+  console.error("Unexpected enquiry processing error.", {
+    name: error.name,
+    message,
+  });
+}
+
 export async function handleEnquiryPost(
   request: Request,
   runtime?: EnquiryWorkerRuntime,
@@ -137,10 +157,7 @@ export async function handleEnquiryPost(
         error.stage === "delivery" ? 502 : 503,
       );
     }
-    console.error(
-      "Unexpected enquiry processing error.",
-      error instanceof Error ? error.name : "UnknownError",
-    );
+    logUnexpectedEnquiryError(error);
     return jsonResponse(
       { message: "We could not submit your enquiry. Please try again later." },
       500,
