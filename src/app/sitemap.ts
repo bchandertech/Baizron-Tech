@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getPublishedInsights } from "@/content/insights";
 import { isIndexableDeployment } from "@/config/site";
+import { serviceDetailPages } from "@/config/service-detail-pages";
 
 const isProductionDeployment = isIndexableDeployment();
 
@@ -44,6 +45,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.8,
     },
+    ...serviceDetailPages.map(({ slug }) => ({
+      url: `https://baizron.com/services/${slug}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
     ...blogListing,
     {
       url: "https://baizron.com/privacy-policy",

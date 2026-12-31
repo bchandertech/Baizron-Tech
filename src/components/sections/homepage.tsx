@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -48,17 +49,20 @@ const serviceActions = {
     href: "/services#ai-engineering",
     label: "Explore AI solutions",
   },
-  "web-software": { href: "#hero-enquiry", label: "Discuss development" },
+  "web-software": {
+    href: "/services#web-development",
+    label: "Explore development services",
+  },
   "search-optimization": {
     href: "/services#seo-marketing",
     label: "Explore search services",
   },
   "digital-marketing": {
-    href: "#hero-enquiry",
+    href: "/services#seo-marketing",
     label: "Discuss growth services",
   },
   "design-branding": {
-    href: "#hero-enquiry",
+    href: "/services#design-branding",
     label: "Discuss design services",
   },
   "consulting-partnerships": {
@@ -226,6 +230,21 @@ const questions = [
     answer:
       "Ownership and licensing are defined in the project agreement before development begins.",
   },
+  {
+    question: "What web and app development services are available?",
+    answer:
+      "Services can include responsive websites, custom web applications, e-commerce development, API integrations and ongoing website maintenance.",
+  },
+  {
+    question: "How can SEO and digital marketing support a business?",
+    answer:
+      "Technical SEO, useful content, local search and digital marketing can improve discovery, relevance and conversion paths. Results depend on competition and other external factors.",
+  },
+  {
+    question: "Can you help with UI/UX design and branding?",
+    answer:
+      "Services can include user journeys, wireframes, interface design, logo design, brand identity and consistent digital creative assets.",
+  },
 ] as const;
 
 function SectionHeading({
@@ -301,7 +320,7 @@ function HomepageSections() {
                 Innovation focused on real business value
               </li>
             </ul>
-            <a className={styles.buttonRoyal} href="#ai-engineering">
+            <a className={styles.buttonRoyal} href="/about">
               Discover Our Story <ArrowRight aria-hidden="true" size={17} />
             </a>
           </div>
@@ -311,7 +330,7 @@ function HomepageSections() {
       <section className={styles.ecosystem} id="ecosystem">
         <div className={styles.container}>
           <SectionHeading
-            description="Connect AI, development, marketing, and design to build a smarter digital business."
+            description="Connect AI automation, web and app development, SEO and digital marketing, and design and branding around one business need."
             eyebrow="CONNECTED SERVICES ECOSYSTEM"
             title="One Technology Partner. Intelligent Solutions for Every Business Stage."
           />
@@ -349,9 +368,9 @@ function HomepageSections() {
                       </li>
                     ))}
                   </ul>
-                  <a href={href}>
+                  <Link href={href}>
                     {label} <ArrowRight aria-hidden="true" size={15} />
-                  </a>
+                  </Link>
                 </article>
               ),
             )}
@@ -474,19 +493,19 @@ function HomepageSections() {
         <div className={styles.container}>
           <div>
             <span className={styles.eyebrow}>NEXT STEP</span>
-            <h2>Ready to Build What&apos;s Next with AI?</h2>
+            <h2>Ready to Build a Better Digital Business?</h2>
             <p>
-              Let&apos;s explore the right solution for your business, from
-              automating workflows to building a smarter digital platform.
+              Let&apos;s explore the right mix of AI automation, web and app
+              development, search and marketing, or brand and interface design.
             </p>
           </div>
           <div className={styles.finalActions}>
             <a className={styles.buttonGold} href="#hero-enquiry">
-              Discuss Your AI Project
+              Discuss Your Project
             </a>
-            <a className={styles.buttonDarkOutline} href="#ai-engineering">
-              Explore AI Solutions
-            </a>
+            <Link className={styles.buttonDarkOutline} href="/services">
+              Explore All Services
+            </Link>
           </div>
         </div>
       </section>
@@ -511,15 +530,13 @@ export function HomePage() {
                 AI ENGINEERING · AUTOMATION · DIGITAL GROWTH
               </span>
               <h1>
-                Build Smarter.
-                <span>Automate with AI.</span>
-                Grow Beyond Limits.
+                AI-Powered Technology &amp; Digital Solutions{" "}
+                <span>for Modern Businesses</span>
               </h1>
               <p>
-                Transform your business with AI-powered applications,
-                intelligent automation, modern web development, and
-                next-generation search optimization. We connect technology with
-                practical outcomes.
+                Combine AI automation, web and app development, SEO and digital
+                marketing, and design and branding to improve how your business
+                operates, connects with customers and grows.
               </p>
               <div className={styles.heroActions}>
                 <a className={styles.buttonGold} href="#hero-enquiry">
@@ -538,11 +555,15 @@ export function HomePage() {
                   <Workflow aria-hidden="true" size={16} /> Business Automation
                 </li>
                 <li>
-                  <Code2 aria-hidden="true" size={16} /> Intelligent
-                  Applications
+                  <Code2 aria-hidden="true" size={16} /> Web &amp; App
+                  Development
                 </li>
                 <li>
-                  <Search aria-hidden="true" size={16} /> SEO, GEO &amp; AEO
+                  <Search aria-hidden="true" size={16} /> SEO &amp; Digital
+                  Marketing
+                </li>
+                <li>
+                  <Palette aria-hidden="true" size={16} /> Design &amp; Branding
                 </li>
               </ul>
               <p className={styles.heroLocation}>

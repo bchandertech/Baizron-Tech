@@ -127,7 +127,7 @@ describe("public page sections", () => {
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: /Build Smarter.*Automate with AI.*Grow Beyond Limits/,
+        name: "AI-Powered Technology & Digital Solutions for Modern Businesses",
       }),
     ).toBeInTheDocument();
     expect(

@@ -5,16 +5,16 @@ import { defaultSocialImage } from "@/config/social-metadata";
 export const dynamic = "force-static";
 
 export const metadata: Metadata = {
-  title: "Services - Baizron Technology",
+  title: "AI, Web, SEO & Design Services | Baizron Technology",
   description:
-    "Explore AI engineering, automation, web development, SEO, design, branding, maintenance and future-ready technology services.",
+    "Explore AI automation, web and app development, SEO, digital marketing, UI/UX design, branding and ongoing support for modern businesses.",
   alternates: {
     canonical: "/services",
   },
   openGraph: {
-    title: "Services - Baizron Technology",
+    title: "AI, Web, SEO & Design Services | Baizron Technology",
     description:
-      "Explore AI engineering, automation, web development, SEO, design, branding, maintenance and future-ready technology services.",
+      "Explore AI automation, web and app development, SEO, digital marketing, UI/UX design, branding and ongoing support for modern businesses.",
     type: "website",
     siteName: "Baizron Technology",
     url: "/services",
@@ -22,9 +22,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Services - Baizron Technology",
+    title: "AI, Web, SEO & Design Services | Baizron Technology",
     description:
-      "Explore AI engineering, automation, web development, SEO, design, branding, maintenance and future-ready technology services.",
+      "Explore AI automation, web and app development, SEO, digital marketing, UI/UX design, branding and ongoing support for modern businesses.",
     images: [defaultSocialImage.url],
   },
 };
@@ -78,7 +78,7 @@ export default function Services() {
       {
         "@type": "Service",
         "@id": "https://baizron.com/services#ai-service",
-        name: "AI & Intelligent Automation",
+        name: "AI & Automation",
         description:
           "AI integration, chatbot development, business automation and AI-powered applications with human oversight.",
         provider: {
@@ -90,7 +90,7 @@ export default function Services() {
       {
         "@type": "Service",
         "@id": "https://baizron.com/services#software-service",
-        name: "Web & Software Development",
+        name: "Web & App Development",
         description:
           "Responsive websites, web applications, e-commerce, APIs and ongoing website maintenance.",
         provider: {

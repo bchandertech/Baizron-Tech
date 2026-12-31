@@ -5,16 +5,16 @@ import { defaultSocialImage } from "@/config/social-metadata";
 export const dynamic = "force-static";
 
 export const metadata: Metadata = {
-  title: "About Us - Baizron Technology",
+  title: "About Baizron Technology | AI & Digital Solutions",
   description:
-    "Learn about Baizron Technology's AI-first engineering, business automation, responsible AI practices, and professional expertise.",
+    "Learn how Baizron Technology combines AI automation, web development, SEO, digital marketing, UI/UX design and branding for modern businesses.",
   alternates: {
     canonical: "/about",
   },
   openGraph: {
-    title: "About Us - Baizron Technology",
+    title: "About Baizron Technology | AI & Digital Solutions",
     description:
-      "Learn about Baizron Technology's AI-first engineering, business automation, responsible AI practices, and professional expertise.",
+      "Learn how Baizron Technology combines AI automation, web development, SEO, digital marketing, UI/UX design and branding for modern businesses.",
     type: "website",
     siteName: "Baizron Technology",
     url: "/about",
@@ -22,9 +22,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "About Us - Baizron Technology",
+    title: "About Baizron Technology | AI & Digital Solutions",
     description:
-      "Learn about Baizron Technology's AI-first engineering, business automation, responsible AI practices, and professional expertise.",
+      "Learn how Baizron Technology combines AI automation, web development, SEO, digital marketing, UI/UX design and branding for modern businesses.",
     images: [defaultSocialImage.url],
   },
 };
