@@ -111,12 +111,6 @@ jobs:
       - name: Dependency security audit
         run: npm run audit
 
-      - name: Validate preview build
-        if: github.event_name != 'push' || github.ref != 'refs/heads/main'
-        env:
-          DEPLOY_ENV: preview
-        run: npm run build
-
       - name: Validate static preview export
         if: github.event_name != 'push' || github.ref != 'refs/heads/main'
         env:
@@ -126,6 +120,11 @@ jobs:
       - name: Validate static Worker bundle
         if: github.event_name != 'push' || github.ref != 'refs/heads/main'
         run: npm run static:worker:check
+
+      - name: Validate preview build for Playwright
+        env:
+          DEPLOY_ENV: preview
+        run: npm run build
 
       - name: Install Playwright Chromium
         run: npm run test:e2e:install
