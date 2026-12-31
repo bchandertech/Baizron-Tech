@@ -429,9 +429,7 @@ export default function InsightsPage({
               )}
               <h1>
                 Technology Insights for
-                <br />
-                {" "}
-                <span>AI, Development, Search &amp; Design</span>
+                <br /> <span>AI, Development, Search &amp; Design</span>
               </h1>
               <p className={styles.heroDescription}>
                 Understand AI automation, web and app development, search,
@@ -552,8 +550,8 @@ export default function InsightsPage({
               <p className={styles.eyebrow}>EXPLORE OUR KNOWLEDGE HUB</p>
               <h2 id="latest-heading">Latest Insights.</h2>
               <p className={styles.latestDescription}>
-                Use these insights to understand a technology decision,
-                compare approaches and identify a practical next step.
+                Use these insights to understand a technology decision, compare
+                approaches and identify a practical next step.
               </p>
             </div>
             <p aria-live="polite" className={styles.resultCount}>

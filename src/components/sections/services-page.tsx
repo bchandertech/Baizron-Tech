@@ -406,8 +406,7 @@ function ServiceGrid({ cards }: { cards: ServiceCard[] }) {
             </div>
             {detailHref && (
               <Link href={detailHref}>
-                View service details{" "}
-                <ArrowRight aria-hidden="true" size={15} />
+                View service details <ArrowRight aria-hidden="true" size={15} />
               </Link>
             )}
             <Link href="/contact">

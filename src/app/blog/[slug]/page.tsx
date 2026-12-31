@@ -271,7 +271,11 @@ export default async function InsightArticlePage({
                   <ul>
                     {article.sources.map((source) => (
                       <li key={source.url}>
-                        <a href={source.url} rel="noopener noreferrer" target="_blank">
+                        <a
+                          href={source.url}
+                          rel="noopener noreferrer"
+                          target="_blank"
+                        >
                           {source.title}
                         </a>
                       </li>
@@ -284,10 +288,14 @@ export default async function InsightArticlePage({
                   <h2>Related services and articles</h2>
                   <ul>
                     {article.relatedServiceLinks?.map((link) => (
-                      <li key={link.href}><Link href={link.href}>{link.title}</Link></li>
+                      <li key={link.href}>
+                        <Link href={link.href}>{link.title}</Link>
+                      </li>
                     ))}
                     {article.relatedArticleLinks?.map((link) => (
-                      <li key={link.href}><Link href={link.href}>{link.title}</Link></li>
+                      <li key={link.href}>
+                        <Link href={link.href}>{link.title}</Link>
+                      </li>
                     ))}
                   </ul>
                 </section>

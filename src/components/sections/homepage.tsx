@@ -530,8 +530,7 @@ export function HomePage() {
                 AI ENGINEERING · AUTOMATION · DIGITAL GROWTH
               </span>
               <h1>
-                AI-Powered Technology &amp; Digital Solutions
-                {" "}
+                AI-Powered Technology &amp; Digital Solutions{" "}
                 <span>for Modern Businesses</span>
               </h1>
               <p>

@@ -2,7 +2,11 @@ export type ServicePageReadiness = "approved-ready" | "approved-discovery";
 
 export type ServiceDetailPage = Readonly<{
   slug: string;
-  category: "AI & Automation" | "Web & App Development" | "SEO & Digital Marketing" | "Design & Branding";
+  category:
+    | "AI & Automation"
+    | "Web & App Development"
+    | "SEO & Digital Marketing"
+    | "Design & Branding";
   categoryHref: string;
   readiness: ServicePageReadiness;
   metaTitle: string;
@@ -24,7 +28,15 @@ export type ServiceDetailPage = Readonly<{
   schemaName: string;
   schemaDescription: string;
   schemaType: string;
-  visual: "automation" | "integration" | "website" | "application" | "seo" | "marketing" | "ux" | "branding";
+  visual:
+    | "automation"
+    | "integration"
+    | "website"
+    | "application"
+    | "seo"
+    | "marketing"
+    | "ux"
+    | "branding";
 }>;
 
 export const serviceDetailPages: readonly ServiceDetailPage[] = [
@@ -63,10 +75,26 @@ export const serviceDetailPages: readonly ServiceDetailPage[] = [
       "A practical basis for deciding whether a pilot is worthwhile",
     ],
     useCases: [
-      { title: "Enquiry routing", description: "Classify incoming enquiries, collect missing details and route them to the appropriate person or queue." },
-      { title: "Document processing", description: "Extract relevant fields from approved documents and prepare a structured review item." },
-      { title: "Operational updates", description: "Prepare routine updates or notifications for review before they are sent or recorded." },
-      { title: "Knowledge assistance", description: "Use approved business information to prepare grounded responses for human review." },
+      {
+        title: "Enquiry routing",
+        description:
+          "Classify incoming enquiries, collect missing details and route them to the appropriate person or queue.",
+      },
+      {
+        title: "Document processing",
+        description:
+          "Extract relevant fields from approved documents and prepare a structured review item.",
+      },
+      {
+        title: "Operational updates",
+        description:
+          "Prepare routine updates or notifications for review before they are sent or recorded.",
+      },
+      {
+        title: "Knowledge assistance",
+        description:
+          "Use approved business information to prepare grounded responses for human review.",
+      },
     ],
     deliverables: [
       "Current-process and data-flow review",
@@ -84,27 +112,76 @@ export const serviceDetailPages: readonly ServiceDetailPage[] = [
       "Human-in-the-loop controls",
     ],
     process: [
-      { title: "Understand the work", description: "Review the current process, inputs, outputs, systems and exceptions." },
-      { title: "Define the boundary", description: "Agree which actions may be assisted, reviewed or automated." },
-      { title: "Design a pilot", description: "Define a focused workflow, permissions, integrations and success checks." },
-      { title: "Validate the next step", description: "Review feasibility, limitations and a practical production decision." },
+      {
+        title: "Understand the work",
+        description:
+          "Review the current process, inputs, outputs, systems and exceptions.",
+      },
+      {
+        title: "Define the boundary",
+        description:
+          "Agree which actions may be assisted, reviewed or automated.",
+      },
+      {
+        title: "Design a pilot",
+        description:
+          "Define a focused workflow, permissions, integrations and success checks.",
+      },
+      {
+        title: "Validate the next step",
+        description:
+          "Review feasibility, limitations and a practical production decision.",
+      },
     ],
     differentiators: [
-      { title: "Discovery before automation", description: "The workflow and risk boundary are understood before a tool is selected." },
-      { title: "Human review by design", description: "Consequential actions and uncertain results can remain behind explicit approval." },
-      { title: "Business-first scope", description: "The pilot is shaped around a real operational need, not a generic chatbot demonstration." },
+      {
+        title: "Discovery before automation",
+        description:
+          "The workflow and risk boundary are understood before a tool is selected.",
+      },
+      {
+        title: "Human review by design",
+        description:
+          "Consequential actions and uncertain results can remain behind explicit approval.",
+      },
+      {
+        title: "Business-first scope",
+        description:
+          "The pilot is shaped around a real operational need, not a generic chatbot demonstration.",
+      },
     ],
     related: [
-      { title: "AI Integration & API Development", href: "/services/ai-integration" },
-      { title: "Web Application Development", href: "/services/web-application-development" },
+      {
+        title: "AI Integration & API Development",
+        href: "/services/ai-integration",
+      },
+      {
+        title: "Web Application Development",
+        href: "/services/web-application-development",
+      },
       { title: "Digital Marketing", href: "/services/digital-marketing" },
     ],
     faqs: [
-      ["Is AI business automation available for production?", "This offering is currently discovery and pilot work. A production scope is defined only after workflow, data, integration and risk review."],
-      ["What can be automated?", "A suitable pilot may route requests, classify information, extract fields, prepare responses or coordinate approved updates. The exact actions depend on the systems and permissions available."],
-      ["Does automation replace human review?", "No. Human review remains appropriate for consequential decisions, uncertain results and actions that affect customers, finances or records."],
-      ["What information is needed to start?", "A description of the current process, the systems involved, the expected result, exceptions and any sensitive data boundaries is a useful starting point."],
-      ["How is project pricing determined?", "Pricing depends on discovery depth, integrations, data complexity, workflow boundaries and pilot scope. An estimate follows requirements review."],
+      [
+        "Is AI business automation available for production?",
+        "This offering is currently discovery and pilot work. A production scope is defined only after workflow, data, integration and risk review.",
+      ],
+      [
+        "What can be automated?",
+        "A suitable pilot may route requests, classify information, extract fields, prepare responses or coordinate approved updates. The exact actions depend on the systems and permissions available.",
+      ],
+      [
+        "Does automation replace human review?",
+        "No. Human review remains appropriate for consequential decisions, uncertain results and actions that affect customers, finances or records.",
+      ],
+      [
+        "What information is needed to start?",
+        "A description of the current process, the systems involved, the expected result, exceptions and any sensitive data boundaries is a useful starting point.",
+      ],
+      [
+        "How is project pricing determined?",
+        "Pricing depends on discovery depth, integrations, data complexity, workflow boundaries and pilot scope. An estimate follows requirements review.",
+      ],
     ],
     schemaName: "AI Business Automation",
     schemaDescription:
@@ -147,10 +224,26 @@ export const serviceDetailPages: readonly ServiceDetailPage[] = [
       "Clear feasibility and integration risks before build",
     ],
     useCases: [
-      { title: "Website assistant", description: "Connect an assistant to approved website or knowledge content with a clear handoff to a person." },
-      { title: "Internal knowledge access", description: "Help teams retrieve relevant approved information from connected documents or systems." },
-      { title: "Application enhancement", description: "Add AI-assisted drafting, classification or summarization to an existing application." },
-      { title: "Workflow connector", description: "Use AI within a defined workflow that reads approved inputs and prepares a review item." },
+      {
+        title: "Website assistant",
+        description:
+          "Connect an assistant to approved website or knowledge content with a clear handoff to a person.",
+      },
+      {
+        title: "Internal knowledge access",
+        description:
+          "Help teams retrieve relevant approved information from connected documents or systems.",
+      },
+      {
+        title: "Application enhancement",
+        description:
+          "Add AI-assisted drafting, classification or summarization to an existing application.",
+      },
+      {
+        title: "Workflow connector",
+        description:
+          "Use AI within a defined workflow that reads approved inputs and prepares a review item.",
+      },
     ],
     deliverables: [
       "Integration and compatibility review",
@@ -168,27 +261,79 @@ export const serviceDetailPages: readonly ServiceDetailPage[] = [
       "Human review and fallback controls",
     ],
     process: [
-      { title: "Map the systems", description: "Review the existing application, APIs, data sources and expected workflow." },
-      { title: "Assess feasibility", description: "Identify compatibility, security, permission and data-quality constraints." },
-      { title: "Define the pilot", description: "Choose a focused integration, expected behavior and review boundaries." },
-      { title: "Validate the approach", description: "Confirm whether a production scope is appropriate and what limitations remain." },
+      {
+        title: "Map the systems",
+        description:
+          "Review the existing application, APIs, data sources and expected workflow.",
+      },
+      {
+        title: "Assess feasibility",
+        description:
+          "Identify compatibility, security, permission and data-quality constraints.",
+      },
+      {
+        title: "Define the pilot",
+        description:
+          "Choose a focused integration, expected behavior and review boundaries.",
+      },
+      {
+        title: "Validate the approach",
+        description:
+          "Confirm whether a production scope is appropriate and what limitations remain.",
+      },
     ],
     differentiators: [
-      { title: "Existing-system focus", description: "The integration begins with the systems and data already in use." },
-      { title: "Scoped capability", description: "A focused pilot is preferable to an broad, untested AI promise." },
-      { title: "Review and fallback", description: "Uncertain responses and unavailable tools have a clear handoff." },
+      {
+        title: "Existing-system focus",
+        description:
+          "The integration begins with the systems and data already in use.",
+      },
+      {
+        title: "Scoped capability",
+        description:
+          "A focused pilot is preferable to an broad, untested AI promise.",
+      },
+      {
+        title: "Review and fallback",
+        description:
+          "Uncertain responses and unavailable tools have a clear handoff.",
+      },
     ],
     related: [
-      { title: "AI Business Automation", href: "/services/ai-business-automation" },
-      { title: "Web Application Development", href: "/services/web-application-development" },
-      { title: "Custom Website Development", href: "/services/custom-website-development" },
+      {
+        title: "AI Business Automation",
+        href: "/services/ai-business-automation",
+      },
+      {
+        title: "Web Application Development",
+        href: "/services/web-application-development",
+      },
+      {
+        title: "Custom Website Development",
+        href: "/services/custom-website-development",
+      },
     ],
     faqs: [
-      ["Is AI integration available for production?", "AI integration is currently offered as discovery and pilot work. A production scope requires compatibility, security, data and workflow review."],
-      ["Can AI be added to an existing website?", "Yes, where the website, APIs, data sources and permissions support it. Feasibility is assessed before implementation."],
-      ["Can AI use our company documents?", "Approved documents may be connected to a focused knowledge workflow. Data quality, access and grounding boundaries are reviewed."],
-      ["What systems can be connected?", "The exact systems depend on their APIs, access methods and security requirements. Existing applications and approved third-party tools are reviewed during discovery."],
-      ["Do you guarantee AI accuracy?", "No. AI output should be tested and reviewed. The workflow should include fallbacks, uncertainty handling and human approval where appropriate."],
+      [
+        "Is AI integration available for production?",
+        "AI integration is currently offered as discovery and pilot work. A production scope requires compatibility, security, data and workflow review.",
+      ],
+      [
+        "Can AI be added to an existing website?",
+        "Yes, where the website, APIs, data sources and permissions support it. Feasibility is assessed before implementation.",
+      ],
+      [
+        "Can AI use our company documents?",
+        "Approved documents may be connected to a focused knowledge workflow. Data quality, access and grounding boundaries are reviewed.",
+      ],
+      [
+        "What systems can be connected?",
+        "The exact systems depend on their APIs, access methods and security requirements. Existing applications and approved third-party tools are reviewed during discovery.",
+      ],
+      [
+        "Do you guarantee AI accuracy?",
+        "No. AI output should be tested and reviewed. The workflow should include fallbacks, uncertainty handling and human approval where appropriate.",
+      ],
     ],
     schemaName: "AI Integration & API Development",
     schemaDescription:
@@ -231,10 +376,26 @@ export const serviceDetailPages: readonly ServiceDetailPage[] = [
       "A practical path from visit to enquiry",
     ],
     useCases: [
-      { title: "Corporate website", description: "Present services, company information and enquiry options in a clear, structured experience." },
-      { title: "Service-led website", description: "Explain a focused offer and guide visitors to the most relevant service or contact step." },
-      { title: "Website redesign", description: "Rework an existing site’s structure, content and user journeys without unnecessary redesign." },
-      { title: "Responsive marketing site", description: "Create a consistent experience across desktop, tablet and mobile." },
+      {
+        title: "Corporate website",
+        description:
+          "Present services, company information and enquiry options in a clear, structured experience.",
+      },
+      {
+        title: "Service-led website",
+        description:
+          "Explain a focused offer and guide visitors to the most relevant service or contact step.",
+      },
+      {
+        title: "Website redesign",
+        description:
+          "Rework an existing site’s structure, content and user journeys without unnecessary redesign.",
+      },
+      {
+        title: "Responsive marketing site",
+        description:
+          "Create a consistent experience across desktop, tablet and mobile.",
+      },
     ],
     deliverables: [
       "Content and page-structure plan",
@@ -252,27 +413,73 @@ export const serviceDetailPages: readonly ServiceDetailPage[] = [
       "Performance and accessibility tooling",
     ],
     process: [
-      { title: "Understand the audience", description: "Clarify the business, target users, services and desired enquiry journey." },
-      { title: "Plan the structure", description: "Define pages, content hierarchy, navigation and conversion paths." },
-      { title: "Design and build", description: "Create responsive interfaces and implement the agreed content and integrations." },
-      { title: "Review and launch", description: "Test key journeys, responsive behavior and launch readiness." },
+      {
+        title: "Understand the audience",
+        description:
+          "Clarify the business, target users, services and desired enquiry journey.",
+      },
+      {
+        title: "Plan the structure",
+        description:
+          "Define pages, content hierarchy, navigation and conversion paths.",
+      },
+      {
+        title: "Design and build",
+        description:
+          "Create responsive interfaces and implement the agreed content and integrations.",
+      },
+      {
+        title: "Review and launch",
+        description:
+          "Test key journeys, responsive behavior and launch readiness.",
+      },
     ],
     differentiators: [
-      { title: "Commercial structure", description: "The page plan is shaped around what visitors need to understand and do." },
-      { title: "Connected services", description: "Web, SEO, design and marketing considerations can be planned together." },
-      { title: "Practical handover", description: "Content, ownership and support needs are clarified during scoping." },
+      {
+        title: "Commercial structure",
+        description:
+          "The page plan is shaped around what visitors need to understand and do.",
+      },
+      {
+        title: "Connected services",
+        description:
+          "Web, SEO, design and marketing considerations can be planned together.",
+      },
+      {
+        title: "Practical handover",
+        description:
+          "Content, ownership and support needs are clarified during scoping.",
+      },
     ],
     related: [
-      { title: "Web Application Development", href: "/services/web-application-development" },
+      {
+        title: "Web Application Development",
+        href: "/services/web-application-development",
+      },
       { title: "UI/UX Design", href: "/services/ui-ux-design" },
       { title: "SEO Services", href: "/services/seo-services" },
     ],
     faqs: [
-      ["What is custom website development?", "It is a website created around a business’s content, users, systems and conversion goals rather than a generic template."],
-      ["Can you redesign an existing website?", "Yes. Existing content and functionality can be reviewed so the redesign addresses genuine gaps without unnecessary changes."],
-      ["Is SEO included?", "A website can include SEO-ready structure, metadata and crawlable content. Ongoing SEO work is scoped separately."],
-      ["Will the website be responsive?", "Responsive behavior is part of the development approach and is checked across representative devices."],
-      ["Can the website connect to other systems?", "Relevant APIs and integrations can be scoped where the existing systems support them."],
+      [
+        "What is custom website development?",
+        "It is a website created around a business’s content, users, systems and conversion goals rather than a generic template.",
+      ],
+      [
+        "Can you redesign an existing website?",
+        "Yes. Existing content and functionality can be reviewed so the redesign addresses genuine gaps without unnecessary changes.",
+      ],
+      [
+        "Is SEO included?",
+        "A website can include SEO-ready structure, metadata and crawlable content. Ongoing SEO work is scoped separately.",
+      ],
+      [
+        "Will the website be responsive?",
+        "Responsive behavior is part of the development approach and is checked across representative devices.",
+      ],
+      [
+        "Can the website connect to other systems?",
+        "Relevant APIs and integrations can be scoped where the existing systems support them.",
+      ],
     ],
     schemaName: "Custom Website Development",
     schemaDescription:
@@ -315,10 +522,26 @@ export const serviceDetailPages: readonly ServiceDetailPage[] = [
       "A foundation for future capabilities",
     ],
     useCases: [
-      { title: "Operations dashboard", description: "Present status, tasks and approved data in one focused operational view." },
-      { title: "Customer portal", description: "Give users a structured way to access relevant information or complete a defined process." },
-      { title: "Internal workflow tool", description: "Replace repeated manual coordination with a guided, role-aware workflow where scoped." },
-      { title: "System-connected application", description: "Combine APIs and existing systems into a purpose-built web experience." },
+      {
+        title: "Operations dashboard",
+        description:
+          "Present status, tasks and approved data in one focused operational view.",
+      },
+      {
+        title: "Customer portal",
+        description:
+          "Give users a structured way to access relevant information or complete a defined process.",
+      },
+      {
+        title: "Internal workflow tool",
+        description:
+          "Replace repeated manual coordination with a guided, role-aware workflow where scoped.",
+      },
+      {
+        title: "System-connected application",
+        description:
+          "Combine APIs and existing systems into a purpose-built web experience.",
+      },
     ],
     deliverables: [
       "Requirements and workflow map",
@@ -336,27 +559,76 @@ export const serviceDetailPages: readonly ServiceDetailPage[] = [
       "Existing system connectors",
     ],
     process: [
-      { title: "Define the workflow", description: "Understand users, tasks, inputs, outputs and existing systems." },
-      { title: "Agree the scope", description: "Define application boundaries, integrations, ownership and acceptance needs." },
-      { title: "Build and review", description: "Implement the agreed workflow and review it with the responsible team." },
-      { title: "Launch and support", description: "Prepare handover, monitoring and a plan for future improvements." },
+      {
+        title: "Define the workflow",
+        description:
+          "Understand users, tasks, inputs, outputs and existing systems.",
+      },
+      {
+        title: "Agree the scope",
+        description:
+          "Define application boundaries, integrations, ownership and acceptance needs.",
+      },
+      {
+        title: "Build and review",
+        description:
+          "Implement the agreed workflow and review it with the responsible team.",
+      },
+      {
+        title: "Launch and support",
+        description:
+          "Prepare handover, monitoring and a plan for future improvements.",
+      },
     ],
     differentiators: [
-      { title: "Process-led design", description: "The application follows the real workflow instead of forcing a generic template." },
-      { title: "Integration-aware", description: "Existing systems and API constraints are considered during scope." },
-      { title: "Modular foundation", description: "The architecture can support agreed future additions without prescribing unnecessary complexity." },
+      {
+        title: "Process-led design",
+        description:
+          "The application follows the real workflow instead of forcing a generic template.",
+      },
+      {
+        title: "Integration-aware",
+        description:
+          "Existing systems and API constraints are considered during scope.",
+      },
+      {
+        title: "Modular foundation",
+        description:
+          "The architecture can support agreed future additions without prescribing unnecessary complexity.",
+      },
     ],
     related: [
-      { title: "AI Integration & API Development", href: "/services/ai-integration" },
-      { title: "Custom Website Development", href: "/services/custom-website-development" },
+      {
+        title: "AI Integration & API Development",
+        href: "/services/ai-integration",
+      },
+      {
+        title: "Custom Website Development",
+        href: "/services/custom-website-development",
+      },
       { title: "UI/UX Design", href: "/services/ui-ux-design" },
     ],
     faqs: [
-      ["What is a web application?", "A web application is a browser-based tool designed for a specific workflow, such as a dashboard, portal or operational process."],
-      ["Can it connect to existing software?", "Relevant APIs and integrations can be scoped after reviewing the existing systems and access methods."],
-      ["Is a SaaS application the same?", "A SaaS application usually adds subscription, account and product operations. SaaS development is a separate offering and is not automatically included."],
-      ["How is scope agreed?", "The application’s users, workflows, integrations, ownership, acceptance needs and support are agreed during scoping."],
-      ["Can the application grow later?", "A modular architecture can support agreed future additions, but future capabilities are not guaranteed without a defined scope."],
+      [
+        "What is a web application?",
+        "A web application is a browser-based tool designed for a specific workflow, such as a dashboard, portal or operational process.",
+      ],
+      [
+        "Can it connect to existing software?",
+        "Relevant APIs and integrations can be scoped after reviewing the existing systems and access methods.",
+      ],
+      [
+        "Is a SaaS application the same?",
+        "A SaaS application usually adds subscription, account and product operations. SaaS development is a separate offering and is not automatically included.",
+      ],
+      [
+        "How is scope agreed?",
+        "The application’s users, workflows, integrations, ownership, acceptance needs and support are agreed during scoping.",
+      ],
+      [
+        "Can the application grow later?",
+        "A modular architecture can support agreed future additions, but future capabilities are not guaranteed without a defined scope.",
+      ],
     ],
     schemaName: "Web Application Development",
     schemaDescription:
@@ -399,10 +671,26 @@ export const serviceDetailPages: readonly ServiceDetailPage[] = [
       "A practical SEO improvement backlog",
     ],
     useCases: [
-      { title: "New website launch", description: "Review metadata, canonicals, sitemap, crawlability and content structure before or after launch." },
-      { title: "Underperforming service page", description: "Improve intent alignment, headings, internal links and conversion paths." },
-      { title: "Local search readiness", description: "Review eligible local signals and location-relevant content without doorway pages." },
-      { title: "SEO audit and backlog", description: "Identify prioritized technical and content issues with evidence and owners." },
+      {
+        title: "New website launch",
+        description:
+          "Review metadata, canonicals, sitemap, crawlability and content structure before or after launch.",
+      },
+      {
+        title: "Underperforming service page",
+        description:
+          "Improve intent alignment, headings, internal links and conversion paths.",
+      },
+      {
+        title: "Local search readiness",
+        description:
+          "Review eligible local signals and location-relevant content without doorway pages.",
+      },
+      {
+        title: "SEO audit and backlog",
+        description:
+          "Identify prioritized technical and content issues with evidence and owners.",
+      },
     ],
     deliverables: [
       "SEO audit findings",
@@ -420,27 +708,73 @@ export const serviceDetailPages: readonly ServiceDetailPage[] = [
       "Structured data checks",
     ],
     process: [
-      { title: "Review the website", description: "Check crawlability, indexability, metadata, content and internal links." },
-      { title: "Map demand to pages", description: "Connect relevant queries and intent to the most suitable existing page." },
-      { title: "Prioritize improvements", description: "Sequence technical, content and conversion actions by impact and effort." },
-      { title: "Measure and refine", description: "Review actual reporting and adjust the backlog with evidence." },
+      {
+        title: "Review the website",
+        description:
+          "Check crawlability, indexability, metadata, content and internal links.",
+      },
+      {
+        title: "Map demand to pages",
+        description:
+          "Connect relevant queries and intent to the most suitable existing page.",
+      },
+      {
+        title: "Prioritize improvements",
+        description:
+          "Sequence technical, content and conversion actions by impact and effort.",
+      },
+      {
+        title: "Measure and refine",
+        description:
+          "Review actual reporting and adjust the backlog with evidence.",
+      },
     ],
     differentiators: [
-      { title: "No ranking guarantee", description: "SEO work is described by actions and evidence, not unsupported ranking promises." },
-      { title: "Existing-page focus", description: "Useful existing pages are improved before unnecessary new routes are created." },
-      { title: "Connected growth", description: "SEO, content, development and conversion decisions are considered together." },
+      {
+        title: "No ranking guarantee",
+        description:
+          "SEO work is described by actions and evidence, not unsupported ranking promises.",
+      },
+      {
+        title: "Existing-page focus",
+        description:
+          "Useful existing pages are improved before unnecessary new routes are created.",
+      },
+      {
+        title: "Connected growth",
+        description:
+          "SEO, content, development and conversion decisions are considered together.",
+      },
     ],
     related: [
       { title: "Digital Marketing", href: "/services/digital-marketing" },
-      { title: "Custom Website Development", href: "/services/custom-website-development" },
+      {
+        title: "Custom Website Development",
+        href: "/services/custom-website-development",
+      },
       { title: "AI Search Optimization", href: "/services" },
     ],
     faqs: [
-      ["What does SEO include?", "A scoped SEO engagement can include technical checks, on-page optimization, local search, keyword research, competitor analysis, backlink analysis and reporting."],
-      ["Can SEO guarantee rankings?", "No. Rankings depend on competition, search demand, authority, website quality and factors outside a provider’s control."],
-      ["Does SEO include content writing?", "Useful content improvements can be scoped, but the exact writing and publication workload depends on the agreed plan."],
-      ["Is local SEO available?", "Local SEO can be considered where the business is genuinely eligible and serves a real customer-facing location or service area."],
-      ["How is SEO progress measured?", "Search Console, analytics and agreed business outcomes can be reviewed where access exists. Missing data is reported as unavailable."],
+      [
+        "What does SEO include?",
+        "A scoped SEO engagement can include technical checks, on-page optimization, local search, keyword research, competitor analysis, backlink analysis and reporting.",
+      ],
+      [
+        "Can SEO guarantee rankings?",
+        "No. Rankings depend on competition, search demand, authority, website quality and factors outside a provider’s control.",
+      ],
+      [
+        "Does SEO include content writing?",
+        "Useful content improvements can be scoped, but the exact writing and publication workload depends on the agreed plan.",
+      ],
+      [
+        "Is local SEO available?",
+        "Local SEO can be considered where the business is genuinely eligible and serves a real customer-facing location or service area.",
+      ],
+      [
+        "How is SEO progress measured?",
+        "Search Console, analytics and agreed business outcomes can be reviewed where access exists. Missing data is reported as unavailable.",
+      ],
     ],
     schemaName: "Search Engine Optimization",
     schemaDescription:
@@ -485,10 +819,26 @@ export const serviceDetailPages: readonly ServiceDetailPage[] = [
       "A practical reporting and optimization plan",
     ],
     useCases: [
-      { title: "Lead-generation campaign", description: "Connect paid or organic traffic to a relevant landing page and enquiry journey." },
-      { title: "Social media plan", description: "Coordinate recurring content, campaign themes and audience-specific messages." },
-      { title: "Email nurture", description: "Use approved audience segments and messages for routine follow-up or education." },
-      { title: "Conversion improvement", description: "Review page usefulness, CTA placement, form friction and confirmed enquiry outcomes." },
+      {
+        title: "Lead-generation campaign",
+        description:
+          "Connect paid or organic traffic to a relevant landing page and enquiry journey.",
+      },
+      {
+        title: "Social media plan",
+        description:
+          "Coordinate recurring content, campaign themes and audience-specific messages.",
+      },
+      {
+        title: "Email nurture",
+        description:
+          "Use approved audience segments and messages for routine follow-up or education.",
+      },
+      {
+        title: "Conversion improvement",
+        description:
+          "Review page usefulness, CTA placement, form friction and confirmed enquiry outcomes.",
+      },
     ],
     deliverables: [
       "Channel and campaign plan",
@@ -507,27 +857,76 @@ export const serviceDetailPages: readonly ServiceDetailPage[] = [
       "Conversion optimization",
     ],
     process: [
-      { title: "Define the objective", description: "Clarify the audience, offer, commercial goal and capacity to respond." },
-      { title: "Choose channels", description: "Select relevant channels and define their role in the customer journey." },
-      { title: "Create and launch", description: "Prepare the agreed campaign, content or automation scope." },
-      { title: "Review and optimize", description: "Use actual reporting and feedback to improve the next iteration." },
+      {
+        title: "Define the objective",
+        description:
+          "Clarify the audience, offer, commercial goal and capacity to respond.",
+      },
+      {
+        title: "Choose channels",
+        description:
+          "Select relevant channels and define their role in the customer journey.",
+      },
+      {
+        title: "Create and launch",
+        description:
+          "Prepare the agreed campaign, content or automation scope.",
+      },
+      {
+        title: "Review and optimize",
+        description:
+          "Use actual reporting and feedback to improve the next iteration.",
+      },
     ],
     differentiators: [
-      { title: "Journey-first planning", description: "Channel activity is connected to the customer’s next useful step." },
-      { title: "Evidence-led review", description: "Reporting is discussed with limitations and missing data clearly stated." },
-      { title: "Connected capabilities", description: "SEO, web, creative and automation can support one campaign where appropriate." },
+      {
+        title: "Journey-first planning",
+        description:
+          "Channel activity is connected to the customer’s next useful step.",
+      },
+      {
+        title: "Evidence-led review",
+        description:
+          "Reporting is discussed with limitations and missing data clearly stated.",
+      },
+      {
+        title: "Connected capabilities",
+        description:
+          "SEO, web, creative and automation can support one campaign where appropriate.",
+      },
     ],
     related: [
       { title: "SEO Services", href: "/services/seo-services" },
-      { title: "Custom Website Development", href: "/services/custom-website-development" },
-      { title: "Graphic Design & Branding", href: "/services/graphic-design-branding" },
+      {
+        title: "Custom Website Development",
+        href: "/services/custom-website-development",
+      },
+      {
+        title: "Graphic Design & Branding",
+        href: "/services/graphic-design-branding",
+      },
     ],
     faqs: [
-      ["What digital marketing services are available?", "Available services include Google Ads/PPC, Meta Ads, social media marketing, content, email, marketing automation, conversion optimization and reporting."],
-      ["Does digital marketing guarantee leads?", "No. Campaign results depend on offer relevance, audience, competition, budget, landing page quality and follow-up capacity."],
-      ["Can SEO and digital marketing be scoped together?", "Yes. SEO and paid or organic channel planning can be considered together when the business goal and audience support it."],
-      ["Is marketing automation included?", "Marketing automation can be scoped for approved routine follow-up, segmentation or workflow steps. Exact tools and permissions are agreed first."],
-      ["How is campaign performance reported?", "Reporting depends on approved analytics and platform access. Missing or incomplete data is clearly identified."],
+      [
+        "What digital marketing services are available?",
+        "Available services include Google Ads/PPC, Meta Ads, social media marketing, content, email, marketing automation, conversion optimization and reporting.",
+      ],
+      [
+        "Does digital marketing guarantee leads?",
+        "No. Campaign results depend on offer relevance, audience, competition, budget, landing page quality and follow-up capacity.",
+      ],
+      [
+        "Can SEO and digital marketing be scoped together?",
+        "Yes. SEO and paid or organic channel planning can be considered together when the business goal and audience support it.",
+      ],
+      [
+        "Is marketing automation included?",
+        "Marketing automation can be scoped for approved routine follow-up, segmentation or workflow steps. Exact tools and permissions are agreed first.",
+      ],
+      [
+        "How is campaign performance reported?",
+        "Reporting depends on approved analytics and platform access. Missing or incomplete data is clearly identified.",
+      ],
     ],
     schemaName: "Digital Marketing",
     schemaDescription:
@@ -570,10 +969,25 @@ export const serviceDetailPages: readonly ServiceDetailPage[] = [
       "A stronger basis for accessible implementation",
     ],
     useCases: [
-      { title: "Website journey", description: "Clarify navigation, service pages and enquiry paths around visitor questions." },
-      { title: "Dashboard design", description: "Organize operational data and tasks into a focused, understandable interface." },
-      { title: "Prototype validation", description: "Test a proposed workflow before full development." },
-      { title: "Usability improvement", description: "Review friction in an existing journey and prioritize focused fixes." },
+      {
+        title: "Website journey",
+        description:
+          "Clarify navigation, service pages and enquiry paths around visitor questions.",
+      },
+      {
+        title: "Dashboard design",
+        description:
+          "Organize operational data and tasks into a focused, understandable interface.",
+      },
+      {
+        title: "Prototype validation",
+        description: "Test a proposed workflow before full development.",
+      },
+      {
+        title: "Usability improvement",
+        description:
+          "Review friction in an existing journey and prioritize focused fixes.",
+      },
     ],
     deliverables: [
       "User and journey review",
@@ -591,27 +1005,77 @@ export const serviceDetailPages: readonly ServiceDetailPage[] = [
       "Accessibility-conscious patterns",
     ],
     process: [
-      { title: "Understand the task", description: "Review users, goals, content, constraints and current friction." },
-      { title: "Structure the journey", description: "Define information architecture, navigation and key interaction steps." },
-      { title: "Prototype the experience", description: "Create focused wireframes or prototypes for review." },
-      { title: "Prepare implementation", description: "Document interface patterns and handover needs." },
+      {
+        title: "Understand the task",
+        description:
+          "Review users, goals, content, constraints and current friction.",
+      },
+      {
+        title: "Structure the journey",
+        description:
+          "Define information architecture, navigation and key interaction steps.",
+      },
+      {
+        title: "Prototype the experience",
+        description: "Create focused wireframes or prototypes for review.",
+      },
+      {
+        title: "Prepare implementation",
+        description: "Document interface patterns and handover needs.",
+      },
     ],
     differentiators: [
-      { title: "Task-led design", description: "The interface supports a real task rather than a visual showcase." },
-      { title: "Implementation-aware", description: "Design decisions consider responsive behavior and development handover." },
-      { title: "Connected brand", description: "UI patterns can align with the wider brand and creative system." },
+      {
+        title: "Task-led design",
+        description:
+          "The interface supports a real task rather than a visual showcase.",
+      },
+      {
+        title: "Implementation-aware",
+        description:
+          "Design decisions consider responsive behavior and development handover.",
+      },
+      {
+        title: "Connected brand",
+        description:
+          "UI patterns can align with the wider brand and creative system.",
+      },
     ],
     related: [
-      { title: "Web Application Development", href: "/services/web-application-development" },
-      { title: "Custom Website Development", href: "/services/custom-website-development" },
-      { title: "Graphic Design & Branding", href: "/services/graphic-design-branding" },
+      {
+        title: "Web Application Development",
+        href: "/services/web-application-development",
+      },
+      {
+        title: "Custom Website Development",
+        href: "/services/custom-website-development",
+      },
+      {
+        title: "Graphic Design & Branding",
+        href: "/services/graphic-design-branding",
+      },
     ],
     faqs: [
-      ["What does UI/UX design include?", "A scoped engagement can include user journeys, wireframes, prototypes, interface design, interface systems and usability improvements."],
-      ["Is UX different from UI?", "UX focuses on the overall journey and task flow; UI focuses on the interface people interact with. They are usually considered together."],
-      ["Can you prototype before development?", "Yes. Focused prototypes can be used to validate a workflow before full implementation."],
-      ["Do you design mobile interfaces?", "Responsive behavior and representative mobile states can be included in the design scope."],
-      ["Can existing interfaces be improved?", "Yes. An existing website or application can be reviewed for usability, consistency and focused redesign priorities."],
+      [
+        "What does UI/UX design include?",
+        "A scoped engagement can include user journeys, wireframes, prototypes, interface design, interface systems and usability improvements.",
+      ],
+      [
+        "Is UX different from UI?",
+        "UX focuses on the overall journey and task flow; UI focuses on the interface people interact with. They are usually considered together.",
+      ],
+      [
+        "Can you prototype before development?",
+        "Yes. Focused prototypes can be used to validate a workflow before full implementation.",
+      ],
+      [
+        "Do you design mobile interfaces?",
+        "Responsive behavior and representative mobile states can be included in the design scope.",
+      ],
+      [
+        "Can existing interfaces be improved?",
+        "Yes. An existing website or application can be reviewed for usability, consistency and focused redesign priorities.",
+      ],
     ],
     schemaName: "UI/UX Design",
     schemaDescription:
@@ -655,10 +1119,26 @@ export const serviceDetailPages: readonly ServiceDetailPage[] = [
       "A practical basis for future creative work",
     ],
     useCases: [
-      { title: "New brand identity", description: "Define a logo, visual direction and practical identity elements for a current business offer." },
-      { title: "Brand refresh", description: "Review an existing identity and prioritize updates that improve consistency." },
-      { title: "Marketing assets", description: "Create recurring campaign, social or corporate creative within a defined visual system." },
-      { title: "Digital creative system", description: "Extend brand decisions into website, application and communication design." },
+      {
+        title: "New brand identity",
+        description:
+          "Define a logo, visual direction and practical identity elements for a current business offer.",
+      },
+      {
+        title: "Brand refresh",
+        description:
+          "Review an existing identity and prioritize updates that improve consistency.",
+      },
+      {
+        title: "Marketing assets",
+        description:
+          "Create recurring campaign, social or corporate creative within a defined visual system.",
+      },
+      {
+        title: "Digital creative system",
+        description:
+          "Extend brand decisions into website, application and communication design.",
+      },
     ],
     deliverables: [
       "Creative brief and requirements",
@@ -676,27 +1156,73 @@ export const serviceDetailPages: readonly ServiceDetailPage[] = [
       "Website and application visual consistency",
     ],
     process: [
-      { title: "Clarify the brand", description: "Review the business, audience, offer, channels and current visual problems." },
-      { title: "Set the direction", description: "Agree a visual direction and the assets required for the scope." },
-      { title: "Create and review", description: "Develop the selected identity or creative assets and review them with the team." },
-      { title: "Prepare the system", description: "Provide the agreed files, usage guidance and reusable patterns." },
+      {
+        title: "Clarify the brand",
+        description:
+          "Review the business, audience, offer, channels and current visual problems.",
+      },
+      {
+        title: "Set the direction",
+        description:
+          "Agree a visual direction and the assets required for the scope.",
+      },
+      {
+        title: "Create and review",
+        description:
+          "Develop the selected identity or creative assets and review them with the team.",
+      },
+      {
+        title: "Prepare the system",
+        description:
+          "Provide the agreed files, usage guidance and reusable patterns.",
+      },
     ],
     differentiators: [
-      { title: "Use-case led", description: "Creative decisions are shaped by where the brand will actually appear." },
-      { title: "System-minded", description: "Recurring assets are designed to remain consistent rather than as isolated pieces." },
-      { title: "Connected digital design", description: "Brand decisions can align with website, application and marketing design." },
+      {
+        title: "Use-case led",
+        description:
+          "Creative decisions are shaped by where the brand will actually appear.",
+      },
+      {
+        title: "System-minded",
+        description:
+          "Recurring assets are designed to remain consistent rather than as isolated pieces.",
+      },
+      {
+        title: "Connected digital design",
+        description:
+          "Brand decisions can align with website, application and marketing design.",
+      },
     ],
     related: [
       { title: "UI/UX Design", href: "/services/ui-ux-design" },
-      { title: "Custom Website Development", href: "/services/custom-website-development" },
+      {
+        title: "Custom Website Development",
+        href: "/services/custom-website-development",
+      },
       { title: "Digital Marketing", href: "/services/digital-marketing" },
     ],
     faqs: [
-      ["What is included in graphic design and branding?", "A scoped engagement can include graphic design, logo design, brand identity, corporate branding, social creative and marketing collateral."],
-      ["Is a complete brand identity included?", "A complete identity can be scoped, but the exact deliverables and review stages are agreed before work begins."],
-      ["Can an existing brand be refreshed?", "Yes. Existing assets and use cases can be reviewed so the refresh addresses genuine gaps."],
-      ["Can brand design support a website?", "Yes. Brand decisions can be connected to website and application design when the scope includes those channels."],
-      ["Do you provide source files?", "Source-file and usage rights are clarified during project scoping and the agreed proposal."],
+      [
+        "What is included in graphic design and branding?",
+        "A scoped engagement can include graphic design, logo design, brand identity, corporate branding, social creative and marketing collateral.",
+      ],
+      [
+        "Is a complete brand identity included?",
+        "A complete identity can be scoped, but the exact deliverables and review stages are agreed before work begins.",
+      ],
+      [
+        "Can an existing brand be refreshed?",
+        "Yes. Existing assets and use cases can be reviewed so the refresh addresses genuine gaps.",
+      ],
+      [
+        "Can brand design support a website?",
+        "Yes. Brand decisions can be connected to website and application design when the scope includes those channels.",
+      ],
+      [
+        "Do you provide source files?",
+        "Source-file and usage rights are clarified during project scoping and the agreed proposal.",
+      ],
     ],
     schemaName: "Graphic Design & Branding",
     schemaDescription:

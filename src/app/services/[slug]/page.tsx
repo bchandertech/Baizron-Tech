@@ -91,9 +91,24 @@ export default async function ServiceDetailRoute({ params }: RouteProps) {
         "@type": "BreadcrumbList",
         "@id": `${canonical}#breadcrumb`,
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: "https://baizron.com/" },
-          { "@type": "ListItem", position: 2, name: "Services", item: "https://baizron.com/services" },
-          { "@type": "ListItem", position: 3, name: page.schemaName, item: canonical },
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: "https://baizron.com/",
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Services",
+            item: "https://baizron.com/services",
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: page.schemaName,
+            item: canonical,
+          },
         ],
       },
       {

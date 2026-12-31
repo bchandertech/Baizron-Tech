@@ -80,9 +80,13 @@ export function ServiceDetailPage({ page }: { page: ServiceDetailPage }) {
               <p className={styles.heroLead}>{page.heroLead}</p>
               <div className={styles.heroActions}>
                 <Link className={styles.primaryButton} href="/contact">
-                  Discuss this service <ArrowRight aria-hidden="true" size={17} />
+                  Discuss this service{" "}
+                  <ArrowRight aria-hidden="true" size={17} />
                 </Link>
-                <Link className={styles.secondaryButton} href={page.categoryHref}>
+                <Link
+                  className={styles.secondaryButton}
+                  href={page.categoryHref}
+                >
                   Explore {page.category}
                 </Link>
               </div>
@@ -123,7 +127,10 @@ export function ServiceDetailPage({ page }: { page: ServiceDetailPage }) {
             />
             <div className={styles.problemGrid}>
               {page.problems.map((problem) => (
-                <article className={`siteCard ${styles.problemCard}`} key={problem}>
+                <article
+                  className={`siteCard ${styles.problemCard}`}
+                  key={problem}
+                >
                   <Check aria-hidden="true" size={18} />
                   <p>{problem}</p>
                 </article>
@@ -141,8 +148,13 @@ export function ServiceDetailPage({ page }: { page: ServiceDetailPage }) {
             />
             <div className={styles.capabilityGrid}>
               {page.capabilities.map((capability) => (
-                <article className={`siteCard ${styles.capabilityCard}`} key={capability}>
-                  <span><Check aria-hidden="true" size={16} /></span>
+                <article
+                  className={`siteCard ${styles.capabilityCard}`}
+                  key={capability}
+                >
+                  <span>
+                    <Check aria-hidden="true" size={16} />
+                  </span>
                   <h3>{capability}</h3>
                 </article>
               ))}
@@ -175,7 +187,10 @@ export function ServiceDetailPage({ page }: { page: ServiceDetailPage }) {
             />
             <div className={styles.useCaseGrid}>
               {page.useCases.map(({ title, description }) => (
-                <article className={`siteCard ${styles.useCaseCard}`} key={title}>
+                <article
+                  className={`siteCard ${styles.useCaseCard}`}
+                  key={title}
+                >
                   <h3>{title}</h3>
                   <p>{description}</p>
                 </article>
@@ -195,7 +210,9 @@ export function ServiceDetailPage({ page }: { page: ServiceDetailPage }) {
                 />
                 <ul className={styles.deliverableList}>
                   {page.deliverables.map((deliverable) => (
-                    <li key={deliverable}><Check aria-hidden="true" size={16} /> {deliverable}</li>
+                    <li key={deliverable}>
+                      <Check aria-hidden="true" size={16} /> {deliverable}
+                    </li>
                   ))}
                 </ul>
               </div>
@@ -203,7 +220,9 @@ export function ServiceDetailPage({ page }: { page: ServiceDetailPage }) {
                 <span>RELEVANT TECHNOLOGY EXPERTISE</span>
                 <h2>Tools and capabilities considered around the need.</h2>
                 <ul>
-                  {page.technology.map((item) => <li key={item}>{item}</li>)}
+                  {page.technology.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
                 </ul>
               </div>
             </div>
@@ -237,7 +256,10 @@ export function ServiceDetailPage({ page }: { page: ServiceDetailPage }) {
             />
             <div className={styles.differentiatorGrid}>
               {page.differentiators.map(({ title, description }) => (
-                <article className={`siteCard ${styles.differentiatorCard}`} key={title}>
+                <article
+                  className={`siteCard ${styles.differentiatorCard}`}
+                  key={title}
+                >
                   <h3>{title}</h3>
                   <p>{description}</p>
                 </article>
@@ -272,7 +294,10 @@ export function ServiceDetailPage({ page }: { page: ServiceDetailPage }) {
             <div className={styles.faqGrid}>
               {page.faqs.map(([question, answer]) => (
                 <details className="siteCard" key={question}>
-                  <summary>{question}<span aria-hidden="true">+</span></summary>
+                  <summary>
+                    {question}
+                    <span aria-hidden="true">+</span>
+                  </summary>
                   <p>{answer}</p>
                 </details>
               ))}
@@ -286,8 +311,9 @@ export function ServiceDetailPage({ page }: { page: ServiceDetailPage }) {
               <span>START WITH A CLEAR REQUIREMENT</span>
               <h2>Discuss your {page.schemaName.toLowerCase()} project.</h2>
               <p>
-                Share the business problem, existing systems and desired outcome.
-                The next step can begin with a focused discovery conversation.
+                Share the business problem, existing systems and desired
+                outcome. The next step can begin with a focused discovery
+                conversation.
               </p>
             </div>
             <Link className={styles.primaryButton} href="/contact">

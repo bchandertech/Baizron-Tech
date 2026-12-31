@@ -126,9 +126,9 @@ export function ContactPage() {
                 Great Ideas Start With a <span>Conversation.</span>
               </h1>
               <p>
-                From AI automation and web or app development to search,
-                digital marketing, UI/UX design and branding, let&apos;s turn
-                your business ambitions into practical solutions.
+                From AI automation and web or app development to search, digital
+                marketing, UI/UX design and branding, let&apos;s turn your
+                business ambitions into practical solutions.
               </p>
               <ul className={styles.communicationPoints}>
                 <li>

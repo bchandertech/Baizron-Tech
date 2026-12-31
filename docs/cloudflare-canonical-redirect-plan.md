@@ -28,12 +28,12 @@ All alternative protocol/host variants must permanently redirect to the equivale
 
 ## Required redirect matrix
 
-| Source variant | Destination |
-|---|---|
-| `http://baizron.com/<path>?<query>` | `https://baizron.com/<path>?<query>` |
-| `http://www.baizron.com/<path>?<query>` | `https://baizron.com/<path>?<query>` |
+| Source variant                           | Destination                          |
+| ---------------------------------------- | ------------------------------------ |
+| `http://baizron.com/<path>?<query>`      | `https://baizron.com/<path>?<query>` |
+| `http://www.baizron.com/<path>?<query>`  | `https://baizron.com/<path>?<query>` |
 | `https://www.baizron.com/<path>?<query>` | `https://baizron.com/<path>?<query>` |
-| `https://baizron.com/<path>?<query>` | No redirect; canonical destination |
+| `https://baizron.com/<path>?<query>`     | No redirect; canonical destination   |
 
 Use permanent `308` redirects. Do not redirect every variant to the homepage.
 
